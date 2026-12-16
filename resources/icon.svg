@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="back" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e5323b"/>
+      <stop offset="1" stop-color="#9c1220"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#back)"/>
+  <!-- cover -->
+  <path d="M30 78 H226 V204 H146 Q128 204 128 212 Q128 204 110 204 H30 Z" fill="#3d0710"/>
+  <!-- pages -->
+  <path d="M128 78 C108 60 76 56 42 62 V186 C76 180 108 184 128 202 Z" fill="#fff6e6"/>
+  <path d="M128 78 C148 60 180 56 214 62 V186 C180 180 148 184 128 202 Z" fill="#f3e2c6"/>
+  <!-- X on the left page, text on the right one -->
+  <g fill="none" stroke="#3d0710" stroke-width="13" stroke-linecap="round">
+    <path d="M62 90 L106 146"/>
+    <path d="M106 102 L62 158"/>
+  </g>
+  <g fill="none" stroke="#b08d72" stroke-width="9" stroke-linecap="round">
+    <path d="M150 104 C164 95 178 92 196 92"/>
+    <path d="M150 130 C164 121 178 118 196 118"/>
+    <path d="M150 156 C164 147 178 144 196 144"/>
+  </g>
+</svg>

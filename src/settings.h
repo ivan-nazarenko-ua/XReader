@@ -1,0 +1,147 @@
+#ifndef SETTINGS_H
+#define SETTINGS_H
+
+#include <QJsonObject>
+#include <QList>
+#include <QString>
+
+// One set of appearance settings. Defaults match resources/styles.css, which
+// does not set the highlight color itself.
+struct Profile
+{
+    QString name = QStringLiteral("default");
+    QString backgroundImage; // relative to the exe folder, empty = no image
+    QString backgroundColor = QStringLiteral("#000000");
+    QString textColor = QStringLiteral("#ff1f1f");
+    QString headerColor = QStringLiteral("#ff1f1f");
+    QString quoteColor = QStringLiteral("#ff1f1f");
+    QString highlightColor = QStringLiteral("#222222"); // text on the light highlight background
+    // A solid layer between the background image and the text.
+    bool overlayEnabled = false;
+    QString overlayColor = QStringLiteral("#000000");
+    int overlayOpacity = 50; // percent
+    double textFontSize = 1.5; // all sizes are in em
+    double headerFontSize = 2.5;
+    double quoteFontSize = 1.2;
+
+    static constexpr double MinFontSize = 0.1;
+    static constexpr double MaxFontSize = 20.0;
+
+    bool hasDefaultColors() const;
+    bool hasDefaultSizes() const;
+    void resetColors();
+    void resetSizes();
+
+    QJsonObject toJson() const;
+    static Profile fromJson(const QJsonObject &json);
+};
+
+// A place in a book. It is tied to a paragraph rather than to pixels, so it
+// survives font and window size changes.
+struct ReadingPosition
+{
+    int block = 0;       // index of the paragraph at the top of the window
+    double offset = 0.0; // how much of that paragraph is scrolled away, 0..1
+    bool finished = false;
+    double progress = 0.0; // how much of the book is scrolled, 0..1
+
+    // Entries saved by versions that did not measure the progress.
+    static constexpr double UnknownProgress = -1.0;
+};
+
+// An entry of the library: a book that was opened at least once.
+struct Book
+{
+    QString path; // absolute
+    ReadingPosition position;
+    bool firstLineAsHeader = false;
+    QString profile; // name of the attached profile, empty if there is none
+};
+
+// Contents of settings.json. The file lives next to the executable.
+class Settings
+{
+public:
+    enum class LoadResult {
+        Ok,
+        Created,              // there was no file, defaults are in use
+        ActiveProfileMissing, // the first available profile is in use
+        Broken,               // the file is not a JSON object, nothing was loaded
+        Unreadable            // the file exists but cannot be opened
+    };
+
+    explicit Settings(const QString &appDir);
+
+    LoadResult load();
+    void resetToDefault();
+    bool save(QString *error = nullptr) const;
+
+    QString filePath() const;
+    QString appDir() const { return m_appDir; }
+
+    // Interface language code, empty until the user chooses one.
+    QString language() const { return m_language; }
+    void setLanguage(const QString &code) { m_language = code; }
+
+    const QList<Profile> &profiles() const { return m_profiles; }
+    int activeIndex() const { return m_active; }
+    void setActiveIndex(int index);
+    Profile &active() { return m_profiles[m_active]; }
+    const Profile &active() const { return m_profiles.at(m_active); }
+
+    bool hasProfile(const QString &name) const;
+    QString uniqueProfileName(const QString &base) const;
+    void addProfile(const Profile &profile); // becomes active
+    void renameActiveProfile(const QString &name); // books attached to it stay attached
+    void removeActiveProfile(); // the last profile is never removed; its books are detached
+
+    // Absolute path, empty if no book was ever selected.
+    QString currentBook() const;
+    void setCurrentBook(const QString &absolutePath);
+
+    // Options of the current book. They are remembered even before the book gets
+    // into the library.
+    bool firstLineAsHeader() const;
+    void setFirstLineAsHeader(bool on);
+    QString attachedProfile() const; // empty if there is none or it does not exist
+    void attachActiveProfile();
+    void detachProfile(); // the book follows the active profile again
+
+    // Use the active profile for the current book until another one is selected.
+    // This is never saved.
+    void applyActiveProfileOnce();
+    bool isProfileAppliedOnce() const { return !m_onceProfile.isEmpty(); }
+
+    // The profile to open the current book with: the one applied once, the
+    // attached one or the active one.
+    const Profile &readingProfile() const;
+
+    // The library, most recently read first.
+    QList<Book> books() const;
+    bool hasBook(const QString &absolutePath) const;
+    void addBook(const QString &absolutePath); // a known book keeps its position and moves to the top
+    void removeBook(const QString &absolutePath); // forgets the book, the file is not touched
+    ReadingPosition position(const QString &absolutePath) const;
+    void setPosition(const QString &absolutePath, const ReadingPosition &position);
+
+private:
+    // Paths are stored relative to the exe folder when they share a drive, so
+    // a changed drive letter of a flash drive does not break them.
+    QString toStored(const QString &absolutePath) const;
+    QString fromStored(const QString &storedPath) const;
+    int findBook(const QString &absolutePath) const;
+    const Book &currentEntry() const;
+    Book &currentEntry();
+    void replaceProfileName(const QString &from, const QString &to);
+
+    QString m_appDir;
+    QString m_language;
+    QList<Profile> m_profiles;
+    int m_active = 0;
+    QString m_currentBook; // in the stored form
+    Book m_newBook;        // options of the current book while it is not in the library
+    QString m_onceProfile;
+    QList<Book> m_books;   // paths are in the stored form
+};
+
+#endif // SETTINGS_H

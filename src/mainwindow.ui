@@ -1,0 +1,486 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>720</width>
+    <height>690</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string notr="true">XReader</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout" stretch="0,0,0,1,0">
+    <item>
+     <widget class="QGroupBox" name="languageGroup">
+      <property name="title">
+       <string>Language</string>
+      </property>
+      <layout class="QHBoxLayout" name="languageLayout"/>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="profileGroup">
+      <property name="title">
+       <string>Profile</string>
+      </property>
+      <layout class="QHBoxLayout" name="profileLayout">
+       <item>
+        <widget class="QComboBox" name="profileCombo">
+         <property name="sizePolicy">
+          <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+           <horstretch>0</horstretch>
+           <verstretch>0</verstretch>
+          </sizepolicy>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="newProfileButton">
+         <property name="text">
+          <string>New…</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="renameProfileButton">
+         <property name="text">
+          <string>Rename…</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="deleteProfileButton">
+         <property name="text">
+          <string>Delete</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <layout class="QHBoxLayout" name="appearanceLayout">
+      <item>
+       <widget class="QGroupBox" name="backgroundGroup">
+        <property name="title">
+         <string>Background image</string>
+        </property>
+        <layout class="QVBoxLayout" name="backgroundLayout">
+         <item alignment="Qt::AlignmentFlag::AlignHCenter">
+          <widget class="QLabel" name="previewLabel">
+           <property name="minimumSize">
+            <size>
+             <width>160</width>
+             <height>160</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>160</width>
+             <height>160</height>
+            </size>
+           </property>
+           <property name="alignment">
+            <set>Qt::AlignmentFlag::AlignCenter</set>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="chooseImageButton">
+           <property name="text">
+            <string>Choose image…</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="removeImageButton">
+           <property name="text">
+            <string>Remove</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="backgroundSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>10</width>
+             <height>10</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="colorsGroup">
+        <property name="title">
+         <string>Colors</string>
+        </property>
+        <layout class="QFormLayout" name="colorsLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="backgroundColorButtonLabel">
+           <property name="text">
+            <string>Background:</string>
+           </property>
+           <property name="buddy">
+            <cstring>backgroundColorButton</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QPushButton" name="backgroundColorButton">
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="textColorButtonLabel">
+           <property name="text">
+            <string>Text:</string>
+           </property>
+           <property name="buddy">
+            <cstring>textColorButton</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QPushButton" name="textColorButton">
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="headerColorButtonLabel">
+           <property name="text">
+            <string>Header:</string>
+           </property>
+           <property name="buddy">
+            <cstring>headerColorButton</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QPushButton" name="headerColorButton">
+          </widget>
+         </item>
+         <item row="3" column="0">
+          <widget class="QLabel" name="quoteColorButtonLabel">
+           <property name="text">
+            <string>Quote:</string>
+           </property>
+           <property name="buddy">
+            <cstring>quoteColorButton</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="1">
+          <widget class="QPushButton" name="quoteColorButton">
+          </widget>
+         </item>
+         <item row="4" column="0">
+          <widget class="QLabel" name="highlightColorButtonLabel">
+           <property name="text">
+            <string>Highlighted text:</string>
+           </property>
+           <property name="buddy">
+            <cstring>highlightColorButton</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="4" column="1">
+          <widget class="QPushButton" name="highlightColorButton">
+          </widget>
+         </item>
+         <item row="5" column="0">
+          <widget class="QCheckBox" name="overlayCheck">
+           <property name="toolTip">
+            <string>A solid color between the background image and the text</string>
+           </property>
+           <property name="text">
+            <string>Layer over image:</string>
+           </property>
+          </widget>
+         </item>
+         <item row="5" column="1">
+          <widget class="QPushButton" name="overlayColorButton">
+          </widget>
+         </item>
+         <item row="6" column="0">
+          <widget class="QLabel" name="overlayOpacitySpinLabel">
+           <property name="text">
+            <string>Layer opacity:</string>
+           </property>
+           <property name="buddy">
+            <cstring>overlayOpacitySpin</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="6" column="1">
+          <widget class="QSpinBox" name="overlayOpacitySpin">
+           <property name="suffix">
+            <string notr="true"> %</string>
+           </property>
+           <property name="maximum">
+            <number>100</number>
+           </property>
+           <property name="singleStep">
+            <number>5</number>
+           </property>
+          </widget>
+         </item>
+         <item row="7" column="0" colspan="2">
+          <widget class="QPushButton" name="resetColorsButton">
+           <property name="toolTip">
+            <string>Restore the default colors</string>
+           </property>
+           <property name="text">
+            <string>Reset</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="sizesGroup">
+        <property name="title">
+         <string>Font size</string>
+        </property>
+        <layout class="QFormLayout" name="sizesLayout">
+         <item row="0" column="0">
+          <widget class="QLabel" name="textSizeSpinLabel">
+           <property name="text">
+            <string>Text:</string>
+           </property>
+           <property name="buddy">
+            <cstring>textSizeSpin</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="0" column="1">
+          <widget class="QDoubleSpinBox" name="textSizeSpin">
+           <property name="suffix">
+            <string notr="true"> em</string>
+           </property>
+           <property name="decimals">
+            <number>2</number>
+           </property>
+           <property name="singleStep">
+            <double>0.1</double>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="0">
+          <widget class="QLabel" name="headerSizeSpinLabel">
+           <property name="text">
+            <string>Header:</string>
+           </property>
+           <property name="buddy">
+            <cstring>headerSizeSpin</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="1" column="1">
+          <widget class="QDoubleSpinBox" name="headerSizeSpin">
+           <property name="suffix">
+            <string notr="true"> em</string>
+           </property>
+           <property name="decimals">
+            <number>2</number>
+           </property>
+           <property name="singleStep">
+            <double>0.1</double>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="0">
+          <widget class="QLabel" name="quoteSizeSpinLabel">
+           <property name="text">
+            <string>Quote:</string>
+           </property>
+           <property name="buddy">
+            <cstring>quoteSizeSpin</cstring>
+           </property>
+          </widget>
+         </item>
+         <item row="2" column="1">
+          <widget class="QDoubleSpinBox" name="quoteSizeSpin">
+           <property name="suffix">
+            <string notr="true"> em</string>
+           </property>
+           <property name="decimals">
+            <number>2</number>
+           </property>
+           <property name="singleStep">
+            <double>0.1</double>
+           </property>
+          </widget>
+         </item>
+         <item row="3" column="0" colspan="2">
+          <widget class="QPushButton" name="resetSizesButton">
+           <property name="toolTip">
+            <string>Restore the default font sizes</string>
+           </property>
+           <property name="text">
+            <string>Reset</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="libraryGroup">
+      <property name="title">
+       <string>Library</string>
+      </property>
+      <layout class="QHBoxLayout" name="libraryLayout">
+       <item>
+        <widget class="QTreeWidget" name="libraryTree">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>90</height>
+          </size>
+         </property>
+         <property name="rootIsDecorated">
+          <bool>false</bool>
+         </property>
+         <property name="uniformRowHeights">
+          <bool>true</bool>
+         </property>
+         <property name="allColumnsShowFocus">
+          <bool>true</bool>
+         </property>
+         <column>
+          <property name="text">
+           <string>Book</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Progress</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item alignment="Qt::AlignmentFlag::AlignTop">
+        <widget class="QPushButton" name="deleteBookButton">
+         <property name="text">
+          <string>Delete</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </item>
+    <item>
+     <widget class="QGroupBox" name="bookGroup">
+      <property name="title">
+       <string>Book</string>
+      </property>
+      <layout class="QVBoxLayout" name="bookLayout">
+       <item>
+        <widget class="QLabel" name="bookLabel">
+         <property name="textFormat">
+          <enum>Qt::TextFormat::PlainText</enum>
+         </property>
+         <property name="wordWrap">
+          <bool>true</bool>
+         </property>
+         <property name="textInteractionFlags">
+          <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="bookProfileLayout" stretch="1,0,0">
+         <item>
+          <widget class="QLabel" name="bookProfileLabel">
+           <property name="textFormat">
+            <enum>Qt::TextFormat::PlainText</enum>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="applyProfileButton">
+           <property name="toolTip">
+            <string>Open this book with the current profile until another book is selected</string>
+           </property>
+           <property name="text">
+            <string>Apply current</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="attachProfileButton">
+           <property name="toolTip">
+            <string>Always open this book with the current profile</string>
+           </property>
+           <property name="text">
+            <string>Attach current</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="bookButtonsLayout">
+         <item>
+          <widget class="QPushButton" name="chooseBookButton">
+           <property name="text">
+            <string>Choose file…</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="firstLineCheck">
+           <property name="text">
+            <string>First line as the header</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="bookSpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>10</width>
+             <height>10</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="readButton">
+           <property name="text">
+            <string>Read</string>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
