@@ -13,6 +13,10 @@ Un lecteur portable de livres au format `.txt` pour Windows. Il ne nécessite au
 - l'export en HTML ;
 - une interface en ukrainien, en anglais et en français.
 
+![Un livre dans la fenêtre de lecture](docs/book-fr.jpg)
+
+![La fenêtre principale de XReader](docs/main-fr.png)
+
 ## Configuration requise
 
 - **Uniquement Windows 10 ou 11, 64 bits.** Le programme ne fonctionne pas sous Linux ni macOS.
@@ -20,7 +24,7 @@ Un lecteur portable de livres au format `.txt` pour Windows. Il ne nécessite au
 
 ## Démarrage
 
-Copiez le dossier du programme où vous voulez, par exemple sur une clé USB, puis lancez `XReader.exe`. Déplacez le dossier entier et pas seulement le `.exe` : les autres fichiers sont également nécessaires.
+Téléchargez l'archive de la [dernière version](../../releases/latest), décompressez-la où vous voulez, par exemple sur une clé USB, puis lancez `XReader.exe`. Déplacez le dossier entier et pas seulement le `.exe` : les autres fichiers sont également nécessaires.
 
 Le dossier doit être accessible en écriture, sinon les réglages et la progression ne seront pas enregistrés. Évitez donc `Program Files`.
 
@@ -62,6 +66,9 @@ Un profil est un ensemble de couleurs, de tailles de police et une image de fond
 
 - **Image de fond :** JPG ou PNG. Le programme en garde sa propre copie, vous pouvez donc supprimer l'original.
 - **Voile sur l'image :** un fond translucide entre l'image et le texte, utile lorsqu'une image très colorée gêne la lecture. Sa couleur et son opacité sont réglables.
+
+  ![Le voile est désactivé à gauche et activé à droite](docs/layer-fr.jpg)
+
 - **Réinitialiser** rétablit les couleurs ou les tailles de police par défaut.
 
 ### Un profil pour un livre

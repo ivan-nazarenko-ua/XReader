@@ -28,7 +28,7 @@ If a test run prints nothing, run `tst_core.exe -o out.txt,txt` and read the fil
 - `src/webview.*` – WebView2 host (COM); `src/reader.js` – script injected into the page
 - `src/readerwindow.*`, `src/mainwindow.*` – windows; `src/dialogs.*` – the only way to ask for a file or a color
 - `src/language.*` – supported languages, detection, live switching; `translations/*.ts`, `resources/flags/`
-- `README.md` (Ukrainian), `README.en.md`, `README.fr.md` – the user guide; change all three together, quoting interface strings exactly
+- `README.md` (Ukrainian), `README.en.md`, `README.fr.md` – the user guide; change all three together, quoting interface strings exactly; `docs/` – screenshots for them
 - `tests/tst_core.cpp` – tests of the first four, which form the UI-free `xreader_core` library
 - `resources/` – master templates and the icon; `icon.ico` is generated from `icon.svg` (render it large in a browser, then ImageMagick with `icon:auto-resize`)
 - `LICENSE` – MIT, for our own code and images; `licenses/` – texts for everything else, copied by `portable`

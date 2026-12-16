@@ -13,6 +13,10 @@ A portable reader for `.txt` books on Windows. It needs no installation, runs fr
 - export to HTML;
 - interface in Ukrainian, English and French.
 
+![A book in the reading window](docs/book-en.jpg)
+
+![The main window of XReader](docs/main-en.png)
+
 ## Requirements
 
 - **Windows 10 or 11, 64-bit, only.** The program does not work on Linux or macOS.
@@ -20,7 +24,7 @@ A portable reader for `.txt` books on Windows. It needs no installation, runs fr
 
 ## Getting started
 
-Copy the program folder anywhere you like, for example to a flash drive, and run `XReader.exe`. Move the whole folder, not just the `.exe`: the other files are needed too.
+Download the archive from the [latest release](../../releases/latest), unpack it anywhere you like, for example to a flash drive, and run `XReader.exe`. Move the whole folder, not just the `.exe`: the other files are needed too.
 
 The folder must be writable, otherwise your settings and progress will not be saved. For this reason, avoid `Program Files`.
 
@@ -62,6 +66,9 @@ A profile is a set of colors, font sizes and a background image. All changes are
 
 - **Background image:** JPG or PNG. The program keeps its own copy, so you may delete the original.
 - **Layer over image:** a translucent fill between the image and the text. It helps when a colorful image makes the text hard to read. You can set its color and opacity.
+
+  ![The layer is off on the left and on on the right](docs/layer-en.jpg)
+
 - **Reset** restores the default colors or font sizes.
 
 ### A profile for a book

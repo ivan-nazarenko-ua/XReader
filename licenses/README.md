@@ -1,6 +1,6 @@
 # Licenses
 
-XReader itself, including its icon and flag images, is under the MIT license (the `LICENSE` file). It uses the components below, which keep their own licenses.
+XReader itself, including its icon, flags and screenshots, is under the MIT license (the `LICENSE` file). It uses the components below, which keep their own licenses.
 
 | Component | Files | License | Text |
 |---|---|---|---|
