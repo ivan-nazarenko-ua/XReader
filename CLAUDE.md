@@ -40,7 +40,7 @@ If a test run prints nothing, run `tst_core.exe -o out.txt,txt` and read the fil
 - The user may edit `styles.css`, so never assume particular values in it. The quote color replaces only the color in `.quote` `border-left` (always three components: width, style, color); the shadow options only remove `text-shadow`, its value comes from the template. `text-shadow` is inherited: `<h2>` and `.quote` are inside `.text-content`.
 - Never change or delete the user's original files. Only copies inside the exe's `resources/` folder may be removed, through `BackgroundStore`. Each profile owns its image; picking the image already in use is a no-op.
 - Leave no files on the host computer. The WebView2 data folder is `resources/xreader-cache-<pid>`, deleted on exit; leftovers of a crash or an unplugged drive are deleted the next time a book is opened. The temp folder is used only if the drive is write-protected.
-- Leave no traces in the registry either: native file dialogs store the selected file, a destroyed `QFileDialog` stores its history, `QColorDialog` stores custom colors. Always go through `Dialogs::pickFile()`, `Dialogs::pickSaveFile()` and `Dialogs::pickColor()`.
+- Leave no traces in the registry either: native file dialogs store the selected file, a destroyed `QFileDialog` stores its history, `QColorDialog` stores custom colors. Always go through `Dialogs::pickFile()`, `Dialogs::pickFiles()`, `Dialogs::pickSaveFile()` and `Dialogs::pickColor()`.
 - Paths in `settings.json` are relative to the exe when on the same drive, because the drive letter changes.
 - Every settings change is saved at once; reading positions are saved at most every 2 seconds and when the reader closes.
 - A reading position is a block index (`p, h2` in document order) plus an offset, not pixels. Changing which blocks the parser emits shifts saved positions.
@@ -53,7 +53,7 @@ If a test run prints nothing, run `tst_core.exe -o out.txt,txt` and read the fil
 
 ## Library
 
-- A book is added when it is opened for reading, not when its file is chosen. The order is most recently read first; there is no size limit, entries are removed only by the user.
+- A book is added when it is opened for reading or with the "Add…" button (`Settings::addBooks()`), not when its file is chosen. Adding a known book changes neither its position nor its place. The order is most recently read first; there is no size limit, entries are removed only by the user.
 - A book opens at its saved position; a new or finished one opens at the beginning.
 - A book may have an attached profile, stored by name; without one, or if that profile does not exist, the active profile is used and nothing is saved. Open a book with `Settings::readingProfile()`, not `active()`. Rename profiles only through `renameActiveProfile()`, which updates the books.
 - Deleting a book removes only its entry in `settings.json`, never the file.

@@ -57,9 +57,11 @@ private:
     void chooseImage();
     void removeImage();
     void chooseBook();
+    void addBooks(); // several at once, without opening them
     void selectBook(); // the one highlighted in the library becomes current
     void deleteBook();
 
+    QString bookDir() const; // where the dialogs look for books
     bool canRead() const;
     void read(); // from the saved position, if there is one
     void closeReader();

@@ -430,12 +430,39 @@
          </column>
         </widget>
        </item>
-       <item alignment="Qt::AlignmentFlag::AlignTop">
-        <widget class="QPushButton" name="deleteBookButton">
-         <property name="text">
-          <string>Delete</string>
-         </property>
-        </widget>
+       <item>
+        <layout class="QVBoxLayout" name="libraryButtonsLayout">
+         <item>
+          <widget class="QPushButton" name="addBooksButton">
+           <property name="toolTip">
+            <string>Add one or more books without opening them</string>
+           </property>
+           <property name="text">
+            <string>Add…</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="deleteBookButton">
+           <property name="text">
+            <string>Delete</string>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <spacer name="librarySpacer">
+           <property name="orientation">
+            <enum>Qt::Orientation::Vertical</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>10</width>
+             <height>10</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+        </layout>
        </item>
       </layout>
      </widget>

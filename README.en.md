@@ -46,10 +46,11 @@ In the book window:
 
 ### Library
 
-A book appears in the library after you click **Read** for the first time. The most recently read books are at the top.
+A book appears in the library after you click **Read** for the first time, or when you add it with **Add…**. The most recently read books are at the top.
 
 - **A single click** makes the book current.
 - **A double click** opens it.
+- **Add…** adds one or more books from a folder without opening them. Hold Ctrl or Shift to select several files.
 - **Delete** removes the book from the library together with its progress. The book file itself stays where it is.
 
 A book counts as finished (100%) when its last paragraph is visible. If the file has been moved or deleted, the book is marked “file not found”.

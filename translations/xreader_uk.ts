@@ -315,6 +315,18 @@ The book file itself will not be deleted.</source>
         <source>Subheader:</source>
         <translation>Підзаголовок:</translation>
     </message>
+    <message>
+        <source>Add one or more books without opening them</source>
+        <translation>Додати одну або кілька книг, не відкриваючи їх</translation>
+    </message>
+    <message>
+        <source>Add…</source>
+        <translation>Додати…</translation>
+    </message>
+    <message>
+        <source>Add books</source>
+        <translation>Додавання книг</translation>
+    </message>
 </context>
 <context>
     <name>ReaderWindow</name>

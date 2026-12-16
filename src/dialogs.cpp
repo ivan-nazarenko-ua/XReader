@@ -1,5 +1,6 @@
 #include "dialogs.h"
 
+#include <QAbstractItemView>
 #include <QColorDialog>
 #include <QCoreApplication>
 #include <QDir>
@@ -12,9 +13,10 @@
 
 namespace {
 
-// An empty fileName means that an existing file is to be opened.
-QString runFileDialog(QWidget *parent, const QString &title, const QString &directory,
-                      const QString &fileName, const QString &filter)
+// The mode AnyFile means saving, the others mean opening. fileName is suggested
+// for saving. Returns an empty list if the user cancels.
+QStringList runFileDialog(QWidget *parent, QFileDialog::FileMode mode, const QString &title,
+                          const QString &directory, const QString &fileName, const QString &filter)
 {
     // The system dialog writes the selected file to the registry, so the Qt one
     // is used. That one saves its history to the registry too, but only in the
@@ -33,11 +35,16 @@ QString runFileDialog(QWidget *parent, const QString &title, const QString &dire
 
     dialog->setParent(parent, dialog->windowFlags());
     dialog->setWindowTitle(title);
-    dialog->setAcceptMode(fileName.isEmpty() ? QFileDialog::AcceptOpen : QFileDialog::AcceptSave);
-    dialog->setFileMode(fileName.isEmpty() ? QFileDialog::ExistingFile : QFileDialog::AnyFile);
+    dialog->setAcceptMode(mode == QFileDialog::AnyFile ? QFileDialog::AcceptSave : QFileDialog::AcceptOpen);
+    dialog->setFileMode(mode);
     dialog->setNameFilter(filter);
     dialog->setDirectory(directory);
-    // Forget the file picked last time; selectFile() cannot do that.
+    // Forget the files picked last time; selectFile() cannot do that.
+    const QList<QAbstractItemView *> views = dialog->findChildren<QAbstractItemView *>();
+    for (QAbstractItemView *view : views) {
+        if (view->objectName() == QLatin1String("listView") || view->objectName() == QLatin1String("treeView"))
+            view->clearSelection();
+    }
     const QList<QLineEdit *> edits = dialog->findChildren<QLineEdit *>(QStringLiteral("fileNameEdit"));
     for (QLineEdit *edit : edits)
         edit->clear();
@@ -49,7 +56,7 @@ QString runFileDialog(QWidget *parent, const QString &title, const QString &dire
         return {};
     const QStringList files = dialog->selectedFiles();
     dialog->setParent(nullptr, dialog->windowFlags());
-    return accepted && !files.isEmpty() ? files.first() : QString();
+    return accepted ? files : QStringList();
 }
 
 } // namespace
@@ -57,14 +64,21 @@ QString runFileDialog(QWidget *parent, const QString &title, const QString &dire
 QString Dialogs::pickFile(QWidget *parent, const QString &title, const QString &directory,
                           const QString &filter)
 {
-    return runFileDialog(parent, title, directory, {}, filter);
+    return runFileDialog(parent, QFileDialog::ExistingFile, title, directory, {}, filter).value(0);
+}
+
+QStringList Dialogs::pickFiles(QWidget *parent, const QString &title, const QString &directory,
+                               const QString &filter)
+{
+    return runFileDialog(parent, QFileDialog::ExistingFiles, title, directory, {}, filter);
 }
 
 QString Dialogs::pickSaveFile(QWidget *parent, const QString &title, const QString &suggested,
                               const QString &filter)
 {
     const QFileInfo info(suggested);
-    return runFileDialog(parent, title, info.path(), info.fileName(), filter);
+    return runFileDialog(parent, QFileDialog::AnyFile, title, info.path(), info.fileName(), filter)
+        .value(0);
 }
 
 QColor Dialogs::pickColor(QWidget *parent, const QColor &initial)

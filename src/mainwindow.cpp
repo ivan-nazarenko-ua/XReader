@@ -159,6 +159,7 @@ MainWindow::MainWindow(Settings &settings, Language &language, const BackgroundS
         if (canRead())
             read();
     }, Qt::QueuedConnection);
+    connect(ui->addBooksButton, &QPushButton::clicked, this, &MainWindow::addBooks);
     connect(ui->deleteBookButton, &QPushButton::clicked, this, &MainWindow::deleteBook);
 
     m_positionTimer.setSingleShot(true);
@@ -516,15 +517,30 @@ void MainWindow::removeImage()
     showPreview();
 }
 
-void MainWindow::chooseBook()
+QString MainWindow::bookDir() const
 {
     const QString current = m_settings.currentBook();
-    const QString file = Dialogs::pickFile(
-        this, tr("Book"), current.isEmpty() ? m_settings.appDir() : QFileInfo(current).path(),
-        tr("Text files (*.txt);;All files (*)"));
+    return current.isEmpty() ? m_settings.appDir() : QFileInfo(current).path();
+}
+
+void MainWindow::chooseBook()
+{
+    const QString file = Dialogs::pickFile(this, tr("Book"), bookDir(),
+                                           tr("Text files (*.txt);;All files (*)"));
     if (file.isEmpty())
         return;
     m_settings.setCurrentBook(file);
+    save();
+    showLibrary();
+}
+
+void MainWindow::addBooks()
+{
+    const QStringList files = Dialogs::pickFiles(this, tr("Add books"), bookDir(),
+                                                 tr("Text files (*.txt);;All files (*)"));
+    if (files.isEmpty())
+        return;
+    m_settings.addBooks(files);
     save();
     showLibrary();
 }

@@ -315,6 +315,18 @@ Le fichier du livre ne sera pas supprimé.</translation>
         <source>Subheader:</source>
         <translation>Sous-titre :</translation>
     </message>
+    <message>
+        <source>Add one or more books without opening them</source>
+        <translation>Ajouter un ou plusieurs livres sans les ouvrir</translation>
+    </message>
+    <message>
+        <source>Add…</source>
+        <translation>Ajouter…</translation>
+    </message>
+    <message>
+        <source>Add books</source>
+        <translation>Ajouter des livres</translation>
+    </message>
 </context>
 <context>
     <name>ReaderWindow</name>

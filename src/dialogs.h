@@ -3,6 +3,7 @@
 
 #include <QColor>
 #include <QString>
+#include <QStringList>
 
 class QWidget;
 
@@ -12,6 +13,10 @@ namespace Dialogs {
 // Asks for an existing file. Returns an empty string if the user cancels.
 QString pickFile(QWidget *parent, const QString &title, const QString &directory,
                  const QString &filter);
+
+// The same for one or more files of one folder.
+QStringList pickFiles(QWidget *parent, const QString &title, const QString &directory,
+                      const QString &filter);
 
 // Asks where to save a file; suggested is a full path. It does not ask about
 // overwriting: the caller may change the name or write several files.

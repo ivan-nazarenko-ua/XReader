@@ -1,11 +1,14 @@
 #include "settings.h"
 
+#include <QCollator>
 #include <QDir>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QRegularExpression>
 #include <QSaveFile>
+
+#include <algorithm>
 
 namespace {
 
@@ -401,6 +404,23 @@ bool Settings::hasBook(const QString &absolutePath) const
 void Settings::addBook(const QString &absolutePath)
 {
     setPosition(absolutePath, position(absolutePath));
+}
+
+void Settings::addBooks(QStringList absolutePaths)
+{
+    if (absolutePaths.isEmpty())
+        return;
+    QCollator collator;
+    collator.setNumericMode(true); // "Part 2" before "Part 10"
+    collator.setCaseSensitivity(Qt::CaseInsensitive);
+    std::sort(absolutePaths.begin(), absolutePaths.end(), collator);
+
+    // Every new book goes to the top, so the first one is added last.
+    for (auto path = absolutePaths.crbegin(); path != absolutePaths.crend(); ++path) {
+        if (!hasBook(*path))
+            addBook(*path);
+    }
+    setCurrentBook(absolutePaths.first());
 }
 
 void Settings::removeBook(const QString &absolutePath)

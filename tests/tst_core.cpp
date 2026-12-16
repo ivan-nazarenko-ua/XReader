@@ -464,6 +464,34 @@ private slots:
         QCOMPARE(s.position(a).block, 3);
     }
 
+    void addSeveralBooks()
+    {
+        QTemporaryDir dir;
+        const auto path = [&dir](const char *name) {
+            return QDir::cleanPath(dir.filePath(QLatin1String(name)));
+        };
+        Settings s(dir.path());
+        s.setPosition(path("part 1.txt"), {3, 0.5, false, 0.7});
+        s.addBook(path("other.txt"));
+        // The options of a chosen but not yet opened book go to the library with it.
+        s.setCurrentBook(path("part 10.txt"));
+        s.setFirstLineAsHeader(true);
+
+        s.addBooks({});
+        QCOMPARE(s.currentBook(), path("part 10.txt"));
+        s.addBooks({path("part 10.txt"), path("part 3.txt"), path("Part 2.txt"), path("part 1.txt")});
+
+        QStringList names;
+        for (const Book &book : s.books())
+            names += QFileInfo(book.path).fileName();
+        QCOMPARE(names, QStringList({"Part 2.txt", "part 3.txt", "part 10.txt", "other.txt", "part 1.txt"}));
+        QCOMPARE(s.currentBook(), path("part 1.txt"));
+        QCOMPARE(s.position(path("part 1.txt")).block, 3);
+        QVERIFY(!s.firstLineAsHeader());
+        s.setCurrentBook(path("part 10.txt"));
+        QVERIFY(s.firstLineAsHeader());
+    }
+
     void profileReset()
     {
         Profile defaults;

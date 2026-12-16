@@ -4,6 +4,7 @@
 #include <QJsonObject>
 #include <QList>
 #include <QString>
+#include <QStringList>
 
 // One set of appearance settings. The colors and sizes below are used only if
 // styles.css does not set them, see PageBuilder::defaultProfile().
@@ -130,6 +131,10 @@ public:
     QList<Book> books() const;
     bool hasBook(const QString &absolutePath) const;
     void addBook(const QString &absolutePath); // a known book keeps its position and moves to the top
+    // Adds books that are not in the library yet, in the order of their names.
+    // Known ones stay where they are: the order shows what was read recently.
+    // The first book becomes current.
+    void addBooks(QStringList absolutePaths);
     void removeBook(const QString &absolutePath); // forgets the book, the file is not touched
     ReadingPosition position(const QString &absolutePath) const;
     void setPosition(const QString &absolutePath, const ReadingPosition &position);

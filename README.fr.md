@@ -46,10 +46,11 @@ Dans la fenêtre du livre :
 
 ### Bibliothèque
 
-Un livre apparaît dans la bibliothèque après le premier clic sur **Lire**. Les derniers livres lus sont en haut.
+Un livre apparaît dans la bibliothèque après le premier clic sur **Lire** ou avec le bouton **Ajouter…**. Les derniers livres lus sont en haut.
 
 - **Un simple clic** sélectionne le livre.
 - **Un double-clic** l'ouvre.
+- **Ajouter…** ajoute un ou plusieurs livres d'un dossier sans les ouvrir. Maintenez Ctrl ou Maj pour sélectionner plusieurs fichiers.
 - **Supprimer** retire le livre de la bibliothèque avec sa progression. Le fichier du livre reste à sa place.
 
 Un livre est considéré comme terminé (100 %) lorsque son dernier paragraphe est visible. Si le fichier a été déplacé ou supprimé, le livre porte la mention « fichier introuvable ».
