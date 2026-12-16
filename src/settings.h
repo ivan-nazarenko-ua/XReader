@@ -5,35 +5,40 @@
 #include <QList>
 #include <QString>
 
-// One set of appearance settings. Defaults match resources/styles.css, which
-// does not set the highlight color itself.
+// One set of appearance settings. The colors and sizes below are used only if
+// styles.css does not set them, see PageBuilder::defaultProfile().
 struct Profile
 {
     QString name = QStringLiteral("default");
     QString backgroundImage; // relative to the exe folder, empty = no image
-    QString backgroundColor = QStringLiteral("#000000");
-    QString textColor = QStringLiteral("#ff1f1f");
-    QString headerColor = QStringLiteral("#ff1f1f");
-    QString quoteColor = QStringLiteral("#ff1f1f");
-    QString highlightColor = QStringLiteral("#222222"); // text on the light highlight background
+    QString backgroundColor = QStringLiteral("#e0c9a6");
+    QString textColor = QStringLiteral("#000000");
+    QString headerColor = QStringLiteral("#000000");
+    QString quoteColor = QStringLiteral("#000000");
+    QString highlightColor = QStringLiteral("#000000");
     // A solid layer between the background image and the text.
     bool overlayEnabled = false;
     QString overlayColor = QStringLiteral("#000000");
     int overlayOpacity = 50; // percent
-    double textFontSize = 1.5; // all sizes are in em
+    double textFontSize = 1.5; // all sizes are in rem
     double headerFontSize = 2.5;
-    double quoteFontSize = 1.2;
+    double subheaderFontSize = 2.0;
+    double quoteFontSize = 1.8;
+    // Whether the shadows set in styles.css are used.
+    bool headerShadow = false;
+    bool textShadow = false;
 
     static constexpr double MinFontSize = 0.1;
     static constexpr double MaxFontSize = 20.0;
 
-    bool hasDefaultColors() const;
-    bool hasDefaultSizes() const;
-    void resetColors();
-    void resetSizes();
+    bool hasColorsOf(const Profile &other) const;
+    bool hasSizesOf(const Profile &other) const;
+    void copyColors(const Profile &other);
+    void copySizes(const Profile &other);
 
     QJsonObject toJson() const;
-    static Profile fromJson(const QJsonObject &json);
+    // Missing and invalid values are taken from the defaults.
+    static Profile fromJson(const QJsonObject &json, const Profile &defaults);
 };
 
 // A place in a book. It is tied to a paragraph rather than to pixels, so it
@@ -71,6 +76,11 @@ public:
     };
 
     explicit Settings(const QString &appDir);
+
+    // Colors and sizes for a new profile and for missing values. Existing
+    // profiles do not change. Call it before load().
+    void setDefaults(const Profile &defaults) { m_defaults = defaults; }
+    const Profile &defaults() const { return m_defaults; }
 
     LoadResult load();
     void resetToDefault();
@@ -136,6 +146,7 @@ private:
 
     QString m_appDir;
     QString m_language;
+    Profile m_defaults;
     QList<Profile> m_profiles;
     int m_active = 0;
     QString m_currentBook; // in the stored form

@@ -250,92 +250,148 @@
        </widget>
       </item>
       <item>
-       <widget class="QGroupBox" name="sizesGroup">
-        <property name="title">
-         <string>Font size</string>
-        </property>
-        <layout class="QFormLayout" name="sizesLayout">
-         <item row="0" column="0">
-          <widget class="QLabel" name="textSizeSpinLabel">
-           <property name="text">
-            <string>Text:</string>
-           </property>
-           <property name="buddy">
-            <cstring>textSizeSpin</cstring>
-           </property>
-          </widget>
-         </item>
-         <item row="0" column="1">
-          <widget class="QDoubleSpinBox" name="textSizeSpin">
-           <property name="suffix">
-            <string notr="true"> em</string>
-           </property>
-           <property name="decimals">
-            <number>2</number>
-           </property>
-           <property name="singleStep">
-            <double>0.1</double>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="0">
-          <widget class="QLabel" name="headerSizeSpinLabel">
-           <property name="text">
-            <string>Header:</string>
-           </property>
-           <property name="buddy">
-            <cstring>headerSizeSpin</cstring>
-           </property>
-          </widget>
-         </item>
-         <item row="1" column="1">
-          <widget class="QDoubleSpinBox" name="headerSizeSpin">
-           <property name="suffix">
-            <string notr="true"> em</string>
-           </property>
-           <property name="decimals">
-            <number>2</number>
-           </property>
-           <property name="singleStep">
-            <double>0.1</double>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="0">
-          <widget class="QLabel" name="quoteSizeSpinLabel">
-           <property name="text">
-            <string>Quote:</string>
-           </property>
-           <property name="buddy">
-            <cstring>quoteSizeSpin</cstring>
-           </property>
-          </widget>
-         </item>
-         <item row="2" column="1">
-          <widget class="QDoubleSpinBox" name="quoteSizeSpin">
-           <property name="suffix">
-            <string notr="true"> em</string>
-           </property>
-           <property name="decimals">
-            <number>2</number>
-           </property>
-           <property name="singleStep">
-            <double>0.1</double>
-           </property>
-          </widget>
-         </item>
-         <item row="3" column="0" colspan="2">
-          <widget class="QPushButton" name="resetSizesButton">
-           <property name="toolTip">
-            <string>Restore the default font sizes</string>
-           </property>
-           <property name="text">
-            <string>Reset</string>
-           </property>
-          </widget>
-         </item>
-        </layout>
-       </widget>
+       <layout class="QVBoxLayout" name="sizesColumnLayout" stretch="1,0">
+        <item>
+         <widget class="QGroupBox" name="sizesGroup">
+          <property name="title">
+           <string>Font size</string>
+          </property>
+          <layout class="QFormLayout" name="sizesLayout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="textSizeSpinLabel">
+             <property name="text">
+              <string>Text:</string>
+             </property>
+             <property name="buddy">
+              <cstring>textSizeSpin</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QDoubleSpinBox" name="textSizeSpin">
+             <property name="suffix">
+              <string notr="true"> rem</string>
+             </property>
+             <property name="decimals">
+              <number>2</number>
+             </property>
+             <property name="singleStep">
+              <double>0.1</double>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="headerSizeSpinLabel">
+             <property name="text">
+              <string>Header:</string>
+             </property>
+             <property name="buddy">
+              <cstring>headerSizeSpin</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <widget class="QDoubleSpinBox" name="headerSizeSpin">
+             <property name="suffix">
+              <string notr="true"> rem</string>
+             </property>
+             <property name="decimals">
+              <number>2</number>
+             </property>
+             <property name="singleStep">
+              <double>0.1</double>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="subheaderSizeSpinLabel">
+             <property name="text">
+              <string>Subheader:</string>
+             </property>
+             <property name="buddy">
+              <cstring>subheaderSizeSpin</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QDoubleSpinBox" name="subheaderSizeSpin">
+             <property name="suffix">
+              <string notr="true"> rem</string>
+             </property>
+             <property name="decimals">
+              <number>2</number>
+             </property>
+             <property name="singleStep">
+              <double>0.1</double>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="quoteSizeSpinLabel">
+             <property name="text">
+              <string>Quote:</string>
+             </property>
+             <property name="buddy">
+              <cstring>quoteSizeSpin</cstring>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QDoubleSpinBox" name="quoteSizeSpin">
+             <property name="suffix">
+              <string notr="true"> rem</string>
+             </property>
+             <property name="decimals">
+              <number>2</number>
+             </property>
+             <property name="singleStep">
+              <double>0.1</double>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="0" colspan="2">
+            <widget class="QPushButton" name="resetSizesButton">
+             <property name="toolTip">
+              <string>Restore the default font sizes</string>
+             </property>
+             <property name="text">
+              <string>Reset</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="effectsGroup">
+          <property name="title">
+           <string>Effects</string>
+          </property>
+          <layout class="QVBoxLayout" name="effectsLayout">
+           <item>
+            <widget class="QCheckBox" name="headerShadowCheck">
+             <property name="toolTip">
+              <string>The shadow of the title and the chapter headers</string>
+             </property>
+             <property name="text">
+              <string>Header shadow</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QCheckBox" name="textShadowCheck">
+             <property name="toolTip">
+              <string>The shadow of the text and the quotes</string>
+             </property>
+             <property name="text">
+              <string>Text shadow</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
       </item>
      </layout>
     </item>

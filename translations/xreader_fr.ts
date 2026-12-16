@@ -291,6 +291,30 @@ Le fichier du livre ne sera pas supprimé.</translation>
         <translation>Impossible d&apos;exporter le livre.
 %1</translation>
     </message>
+    <message>
+        <source>Effects</source>
+        <translation>Effets</translation>
+    </message>
+    <message>
+        <source>The shadow of the title and the chapter headers</source>
+        <translation>Ombre du titre du livre et des titres de chapitres</translation>
+    </message>
+    <message>
+        <source>Header shadow</source>
+        <translation>Ombre des titres</translation>
+    </message>
+    <message>
+        <source>The shadow of the text and the quotes</source>
+        <translation>Ombre du texte et des citations</translation>
+    </message>
+    <message>
+        <source>Text shadow</source>
+        <translation>Ombre du texte</translation>
+    </message>
+    <message>
+        <source>Subheader:</source>
+        <translation>Sous-titre :</translation>
+    </message>
 </context>
 <context>
     <name>ReaderWindow</name>

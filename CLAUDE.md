@@ -37,6 +37,7 @@ If a test run prints nothing, run `tst_core.exe -o out.txt,txt` and read the fil
 ## Rules that are easy to break
 
 - `styles.css` and `container.html` are master templates. The program never modifies them; all substitutions happen in memory. If they are missing next to the exe, they are restored from copies embedded in it.
+- The user may edit `styles.css`, so never assume particular values in it. The quote color replaces only the color in `.quote` `border-left` (always three components: width, style, color); the shadow options only remove `text-shadow`, its value comes from the template. `text-shadow` is inherited: `<h2>` and `.quote` are inside `.text-content`.
 - Never change or delete the user's original files. Only copies inside the exe's `resources/` folder may be removed, through `BackgroundStore`. Each profile owns its image; picking the image already in use is a no-op.
 - Leave no files on the host computer. The WebView2 data folder is `resources/xreader-cache-<pid>`, deleted on exit; leftovers of a crash or an unplugged drive are deleted the next time a book is opened. The temp folder is used only if the drive is write-protected.
 - Leave no traces in the registry either: native file dialogs store the selected file, a destroyed `QFileDialog` stores its history, `QColorDialog` stores custom colors. Always go through `Dialogs::pickFile()`, `Dialogs::pickSaveFile()` and `Dialogs::pickColor()`.
@@ -80,4 +81,6 @@ If a test run prints nothing, run `tst_core.exe -o out.txt,txt` and read the fil
 
 ## Adding a profile setting
 
-Update `Profile` (field, `toJson`, `fromJson`), `PageBuilder::applyProfile`, the control in `mainwindow.ui`, its binding and `showProfile()` in `mainwindow.cpp`, and the tests. A color or a size also belongs in `Profile::resetColors()` / `resetSizes()`. Missing keys in an old `settings.json` must fall back to the default.
+Update `Profile` (field, `toJson`, `fromJson`), `PageBuilder::applyProfile`, the control in `mainwindow.ui`, its binding and `showProfile()` in `mainwindow.cpp`, and the tests. A color or a size also belongs in `Profile::copyColors()` / `copySizes()` and `PageBuilder::defaultProfile()`. Missing keys in an old `settings.json` must fall back to the default.
+
+The defaults are read from `styles.css` next to the exe at startup and when the main window is activated; use `Settings::defaults()`, not `Profile()`. The values in `Profile` are used only for what the CSS does not set, and must match `resources/styles.css` (tested). They go to the first profile, to missing keys and to the Reset buttons; existing profiles do not follow the CSS. Sizes are in rem; `fromJson()` converts the quote size of version 1.0, which was in em.

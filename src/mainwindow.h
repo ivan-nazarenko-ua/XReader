@@ -12,6 +12,7 @@
 #include <memory>
 
 class Language;
+class QCheckBox;
 class QDoubleSpinBox;
 class QPushButton;
 class ReaderWindow;
@@ -39,6 +40,7 @@ private:
     void createLanguageButtons();
     void bindColor(QPushButton *button, QString Profile::*field);
     void bindSize(QDoubleSpinBox *spin, double Profile::*field);
+    void bindCheck(QCheckBox *check, bool Profile::*field);
 
     void showTexts(); // everything that depends on the language
     void updateProfiles();

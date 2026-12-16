@@ -69,6 +69,7 @@ A profile is a set of colors, font sizes and a background image. All changes are
 
   ![The layer is off on the left and on on the right](docs/layer-en.jpg)
 
+- **Effects:** **Header shadow** applies to the book title and the chapter headers, **Text shadow** to the text and the quotes. The look of the shadows is set in `styles.css`.
 - **Reset** restores the default colors or font sizes.
 
 ### A profile for a book
@@ -110,7 +111,7 @@ Everything is in the program folder: the settings, library and progress are in `
 
 To update to a new version, replace the program files but keep `settings.json` and the `resources` folder.
 
-For fine-tuning, you can edit `styles.css` and `container.html` next to the program. If something breaks, delete them and the program will restore the defaults.
+For fine-tuning, you can edit `styles.css` and `container.html` next to the program. The colors and font sizes in `styles.css` are the defaults: the first profile starts with them and **Reset** restores them. Existing profiles do not change. If something breaks, delete these files and the program will restore the defaults.
 
 ## Building
 

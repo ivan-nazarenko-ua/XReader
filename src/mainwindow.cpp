@@ -89,7 +89,10 @@ MainWindow::MainWindow(Settings &settings, Language &language, const BackgroundS
     });
     bindSize(ui->textSizeSpin, &Profile::textFontSize);
     bindSize(ui->headerSizeSpin, &Profile::headerFontSize);
+    bindSize(ui->subheaderSizeSpin, &Profile::subheaderFontSize);
     bindSize(ui->quoteSizeSpin, &Profile::quoteFontSize);
+    bindCheck(ui->headerShadowCheck, &Profile::headerShadow);
+    bindCheck(ui->textShadowCheck, &Profile::textShadow);
 
     connect(ui->resetColorsButton, &QPushButton::clicked, this, [this] {
         const auto answer = QMessageBox::question(
@@ -98,7 +101,7 @@ MainWindow::MainWindow(Settings &settings, Language &language, const BackgroundS
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
         if (answer != QMessageBox::Yes)
             return;
-        m_settings.active().resetColors();
+        m_settings.active().copyColors(m_settings.defaults());
         save();
         showProfile();
     });
@@ -109,7 +112,7 @@ MainWindow::MainWindow(Settings &settings, Language &language, const BackgroundS
             QMessageBox::Yes | QMessageBox::No, QMessageBox::No);
         if (answer != QMessageBox::Yes)
             return;
-        m_settings.active().resetSizes();
+        m_settings.active().copySizes(m_settings.defaults());
         save();
         showProfile();
     });
@@ -182,6 +185,10 @@ void MainWindow::changeEvent(QEvent *event)
     if (event->type() == QEvent::LanguageChange) {
         ui->retranslateUi(this);
         showTexts();
+    } else if (event->type() == QEvent::ActivationChange && isActiveWindow()) {
+        // The user may have just edited styles.css in another program.
+        m_settings.setDefaults(PageBuilder::loadDefaultProfile(m_settings.appDir()));
+        updateResetButtons();
     }
     QMainWindow::changeEvent(event);
 }
@@ -239,6 +246,15 @@ void MainWindow::bindSize(QDoubleSpinBox *spin, double Profile::*field)
     });
 }
 
+void MainWindow::bindCheck(QCheckBox *check, bool Profile::*field)
+{
+    // Not clicked(): screen readers change the state without a click.
+    connect(check, &QCheckBox::toggled, this, [this, field](bool checked) {
+        m_settings.active().*field = checked;
+        save();
+    });
+}
+
 void MainWindow::updateProfiles()
 {
     ui->profileCombo->clear();
@@ -274,7 +290,15 @@ void MainWindow::showProfile()
     };
     showSize(ui->textSizeSpin, profile.textFontSize);
     showSize(ui->headerSizeSpin, profile.headerFontSize);
+    showSize(ui->subheaderSizeSpin, profile.subheaderFontSize);
     showSize(ui->quoteSizeSpin, profile.quoteFontSize);
+
+    const auto showCheck = [](QCheckBox *check, bool value) {
+        const QSignalBlocker blocker(check); // showing is not editing
+        check->setChecked(value);
+    };
+    showCheck(ui->headerShadowCheck, profile.headerShadow);
+    showCheck(ui->textShadowCheck, profile.textShadow);
     updateResetButtons();
     showPreview();
     showBookProfile(); // depends on the active profile
@@ -282,8 +306,8 @@ void MainWindow::showProfile()
 
 void MainWindow::updateResetButtons()
 {
-    ui->resetColorsButton->setEnabled(!m_settings.active().hasDefaultColors());
-    ui->resetSizesButton->setEnabled(!m_settings.active().hasDefaultSizes());
+    ui->resetColorsButton->setEnabled(!m_settings.active().hasColorsOf(m_settings.defaults()));
+    ui->resetSizesButton->setEnabled(!m_settings.active().hasSizesOf(m_settings.defaults()));
 }
 
 void MainWindow::showPreview()

@@ -69,6 +69,7 @@ Un profil est un ensemble de couleurs, de tailles de police et une image de fond
 
   ![Le voile est désactivé à gauche et activé à droite](docs/layer-fr.jpg)
 
+- **Effets :** **Ombre des titres** s'applique au titre du livre et à ceux des chapitres, **Ombre du texte** au texte et aux citations. L'aspect des ombres est défini dans `styles.css`.
 - **Réinitialiser** rétablit les couleurs ou les tailles de police par défaut.
 
 ### Un profil pour un livre
@@ -110,7 +111,7 @@ Tout se trouve dans le dossier du programme : les réglages, la bibliothèque et
 
 Pour passer à une nouvelle version, remplacez les fichiers du programme, mais conservez `settings.json` et le dossier `resources`.
 
-Pour affiner l'apparence, vous pouvez modifier `styles.css` et `container.html` à côté du programme. En cas de problème, supprimez-les : le programme rétablira les versions par défaut.
+Pour affiner l'apparence, vous pouvez modifier `styles.css` et `container.html` à côté du programme. Les couleurs et les tailles de police de `styles.css` sont les valeurs par défaut : le premier profil les reçoit et **Réinitialiser** les rétablit. Les profils existants ne changent pas. En cas de problème, supprimez ces fichiers : le programme rétablira les versions par défaut.
 
 ## Compilation
 

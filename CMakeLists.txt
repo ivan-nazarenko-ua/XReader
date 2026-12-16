@@ -7,7 +7,7 @@ endif()
 
 option(XREADER_BUILD_TESTS "Build unit tests" ON)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core LinguistTools Widgets)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Gui LinguistTools Widgets)
 
 qt_standard_project_setup()
 
@@ -21,7 +21,7 @@ add_library(xreader_core STATIC
     src/textparser.cpp src/textparser.h
 )
 target_include_directories(xreader_core PUBLIC src)
-target_link_libraries(xreader_core PUBLIC Qt::Core)
+target_link_libraries(xreader_core PUBLIC Qt::Core Qt::Gui) # Gui only for QColor
 
 qt_add_executable(XReader
     WIN32

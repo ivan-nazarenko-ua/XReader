@@ -25,39 +25,38 @@ double readSize(const QJsonObject &json, const QString &key, double fallback)
 
 } // namespace
 
-bool Profile::hasDefaultColors() const
+bool Profile::hasColorsOf(const Profile &other) const
 {
     Profile copy = *this;
-    copy.resetColors();
+    copy.copyColors(other);
     return copy.toJson() == toJson();
 }
 
-bool Profile::hasDefaultSizes() const
+bool Profile::hasSizesOf(const Profile &other) const
 {
     Profile copy = *this;
-    copy.resetSizes();
+    copy.copySizes(other);
     return copy.toJson() == toJson();
 }
 
-void Profile::resetColors()
+void Profile::copyColors(const Profile &other)
 {
-    const Profile defaults;
-    backgroundColor = defaults.backgroundColor;
-    textColor = defaults.textColor;
-    headerColor = defaults.headerColor;
-    quoteColor = defaults.quoteColor;
-    highlightColor = defaults.highlightColor;
-    overlayEnabled = defaults.overlayEnabled;
-    overlayColor = defaults.overlayColor;
-    overlayOpacity = defaults.overlayOpacity;
+    backgroundColor = other.backgroundColor;
+    textColor = other.textColor;
+    headerColor = other.headerColor;
+    quoteColor = other.quoteColor;
+    highlightColor = other.highlightColor;
+    overlayEnabled = other.overlayEnabled;
+    overlayColor = other.overlayColor;
+    overlayOpacity = other.overlayOpacity;
 }
 
-void Profile::resetSizes()
+void Profile::copySizes(const Profile &other)
 {
-    const Profile defaults;
-    textFontSize = defaults.textFontSize;
-    headerFontSize = defaults.headerFontSize;
-    quoteFontSize = defaults.quoteFontSize;
+    textFontSize = other.textFontSize;
+    headerFontSize = other.headerFontSize;
+    subheaderFontSize = other.subheaderFontSize;
+    quoteFontSize = other.quoteFontSize;
 }
 
 QJsonObject Profile::toJson() const
@@ -75,13 +74,16 @@ QJsonObject Profile::toJson() const
         {"overlayOpacity", overlayOpacity},
         {"textFontSize", textFontSize},
         {"headerFontSize", headerFontSize},
+        {"subheaderFontSize", subheaderFontSize},
         {"quoteFontSize", quoteFontSize},
+        {"headerShadow", headerShadow},
+        {"textShadow", textShadow},
     };
 }
 
-Profile Profile::fromJson(const QJsonObject &json)
+Profile Profile::fromJson(const QJsonObject &json, const Profile &defaults)
 {
-    Profile p;
+    Profile p = defaults;
     p.name = json.value("name").toString().trimmed();
     p.backgroundImage = json.value("backgroundImage").toString();
     p.backgroundColor = readColor(json, "backgroundColor", p.backgroundColor);
@@ -95,6 +97,15 @@ Profile Profile::fromJson(const QJsonObject &json)
     p.textFontSize = readSize(json, "textFontSize", p.textFontSize);
     p.headerFontSize = readSize(json, "headerFontSize", p.headerFontSize);
     p.quoteFontSize = readSize(json, "quoteFontSize", p.quoteFontSize);
+    if (json.contains("subheaderFontSize")) {
+        p.subheaderFontSize = readSize(json, "subheaderFontSize", p.subheaderFontSize);
+    } else if (json.contains("quoteFontSize")) {
+        // Version 1.0 had no such key and kept the quote size relative to the text.
+        p.quoteFontSize = qBound(MinFontSize, qRound(p.quoteFontSize * p.textFontSize * 100) / 100.0,
+                                 MaxFontSize);
+    }
+    p.headerShadow = json.value("headerShadow").toBool(p.headerShadow);
+    p.textShadow = json.value("textShadow").toBool(p.textShadow);
     return p;
 }
 
@@ -111,7 +122,7 @@ QString Settings::filePath() const
 
 void Settings::resetToDefault()
 {
-    m_profiles = {Profile()};
+    m_profiles = {m_defaults};
     m_active = 0;
     m_language.clear();
     m_currentBook.clear();
@@ -140,14 +151,14 @@ Settings::LoadResult Settings::load()
     for (const QJsonValue &value : profiles) {
         if (!value.isObject())
             continue;
-        Profile profile = Profile::fromJson(value.toObject());
+        Profile profile = Profile::fromJson(value.toObject(), m_defaults);
         if (profile.name.isEmpty())
             profile.name = QStringLiteral("profile");
         profile.name = uniqueProfileName(profile.name);
         m_profiles.append(profile);
     }
     if (m_profiles.isEmpty())
-        m_profiles.append(Profile());
+        m_profiles.append(m_defaults);
 
     m_language = root.value("language").toString();
     m_currentBook = root.value("currentBook").toString();

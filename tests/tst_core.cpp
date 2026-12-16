@@ -207,6 +207,107 @@ private slots:
                  "b{background-image: url('a;}b'); color: c}");
     }
 
+    void cssRemoveProperty()
+    {
+        using PageBuilder::removeCssProperty;
+        QCOMPARE(removeCssProperty("a {\n\tb: c;\n\tx: 1px rgba(0, 0, 0);\n\td: e;\n}", "a", "x"),
+                 "a {\n\tb: c;\n\td: e;\n}");
+        QCOMPARE(removeCssProperty("a {\n\tb: c;\n\tx: 1\n}", "a", "x"), "a {\n\tb: c;\n}");
+        QCOMPARE(removeCssProperty("a{x:1;x:2;b:c}a{x:3 ;}", "a", "x"), "a{b:c}a{}");
+        QCOMPARE(removeCssProperty("a { --x: 1; /* x: 2; */ } b { x: 3; }", "a", "x"),
+                 "a { --x: 1; /* x: 2; */ } b { x: 3; }");
+    }
+
+    void cssBorderColor()
+    {
+        const auto set = [](const QString &css) {
+            return PageBuilder::setCssBorderColor(css, "q", "border-left", "#123456");
+        };
+        QCOMPARE(set("q { border-left: 4px solid #fff; }"), "q { border-left: 4px solid #123456; }");
+        QCOMPARE(set("q{border-left:0.5em  dashed rgba(0, 0, 0, 0.5)\n}"),
+                 "q{border-left:0.5em  dashed #123456\n}");
+        QCOMPARE(set("q { border-left: none; }"), "q { border-left: none; }");
+        QCOMPARE(set("q { color: red; }"), "q { color: red; }");
+    }
+
+    void shadows()
+    {
+        const QString css = ".text-content { text-shadow: 1px; } .quote { text-shadow: 2px; } "
+                            "h1 { text-shadow: 3px; } h2 { text-shadow: 4px; }";
+        const auto shadow = [&css](bool header, bool text, const QString &selector) {
+            Profile p;
+            p.headerShadow = header;
+            p.textShadow = text;
+            return cssValue(PageBuilder::applyProfile(css, p), selector, "text-shadow");
+        };
+        for (const bool text : {false, true}) {
+            QCOMPARE(shadow(true, text, "h1"), "3px");
+            QCOMPARE(shadow(true, text, "h2"), "4px");
+            QCOMPARE(shadow(false, text, "h1"), QString());
+        }
+        for (const bool header : {false, true}) {
+            QCOMPARE(shadow(header, true, ".text-content"), "1px");
+            QCOMPARE(shadow(header, true, ".quote"), "2px");
+            QCOMPARE(shadow(header, false, ".text-content"), QString());
+            QCOMPARE(shadow(header, false, ".quote"), QString());
+        }
+        QCOMPARE(shadow(false, false, "h2"), QString());
+        // Otherwise it would inherit the shadow of the text.
+        QCOMPARE(shadow(false, true, "h2"), "none");
+
+        QVERIFY(!PageBuilder::applyProfile(css, Profile()).contains("text-shadow"));
+    }
+
+    void defaultsFromCss()
+    {
+        using PageBuilder::defaultProfile;
+        // The built-in defaults match the template.
+        const QString css = QString::fromUtf8(readFile(SOURCE_RESOURCES "/styles.css"));
+        QCOMPARE(defaultProfile(css).toJson(), Profile().toJson());
+        QCOMPARE(defaultProfile("").toJson(), Profile().toJson());
+
+        Profile p = defaultProfile("body { color: Red; background-color: #ABC; } h1 { color: rgb(1, 2, 3); }"
+                                   ".quote { color: #01020380; } .highlight { color: /* x */ rgba(4 5 6 / 50%); }");
+        QCOMPARE(p.textColor, "#ff0000");
+        QCOMPARE(p.backgroundColor, "#aabbcc");
+        QCOMPARE(p.headerColor, "#010203");
+        QCOMPARE(p.quoteColor, "#010203");
+        QCOMPARE(p.highlightColor, "#040506");
+        p = defaultProfile("body { color: var(--x); background-color: transparent; }");
+        QCOMPARE(p.toJson(), Profile().toJson());
+
+        p = defaultProfile(".text-content { font-size: 2em; } h1 { font-size: 40px; }"
+                           "h2 { font-size: .75rem; } .quote { font-size: 1.2em; }");
+        QCOMPARE(p.textFontSize, 2.0);
+        QCOMPARE(p.headerFontSize, 2.5);
+        QCOMPARE(p.subheaderFontSize, 0.75);
+        QCOMPARE(p.quoteFontSize, 2.4);
+        QCOMPARE(defaultProfile("h1 { font-size: large; }").headerFontSize, Profile().headerFontSize);
+    }
+
+    void settingsDefaults()
+    {
+        QTemporaryDir dir;
+        Settings s(dir.path());
+        writeFile(dir.filePath("styles.css"), "body { color: #111111; } h2 { font-size: 3rem; }");
+        s.setDefaults(PageBuilder::loadDefaultProfile(dir.path()));
+        QCOMPARE(s.load(), Settings::LoadResult::Created);
+        QCOMPARE(s.active().textColor, "#111111");
+        QCOMPARE(s.active().subheaderFontSize, 3.0);
+
+        // Version 1.0: no subheader size, the quote size is relative to the text.
+        writeFile(s.filePath(), "{\"active\":\"a\",\"profiles\":[{\"name\":\"a\",\"headerColor\":\"#222222\","
+                                "\"textFontSize\":2,\"headerFontSize\":2.5,\"quoteFontSize\":1.2}]}");
+        for (int i = 0; i < 2; ++i) { // converted only once
+            QCOMPARE(s.load(), Settings::LoadResult::Ok);
+            QCOMPARE(s.active().textColor, "#111111");
+            QCOMPARE(s.active().headerColor, "#222222");
+            QCOMPARE(s.active().subheaderFontSize, 3.0);
+            QCOMPARE(s.active().quoteFontSize, 2.4);
+            QVERIFY(s.save());
+        }
+    }
+
     void masterStyles()
     {
         const QString css = QString::fromUtf8(readFile(SOURCE_RESOURCES "/styles.css"));
@@ -221,23 +322,27 @@ private slots:
         p.highlightColor = "#050505";
         p.textFontSize = 1.1;
         p.headerFontSize = 2.2;
+        p.subheaderFontSize = 1.9;
         p.quoteFontSize = 3.3;
+        p.headerShadow = p.textShadow = true;
         const QString result = PageBuilder::applyProfile(css, p);
 
-        QString expected = css;
-        expected.replace("background-image: none", "background-image: url('./resources/abcdefgh.jpg')");
-        expected.replace("background-color: #000000", "background-color: #010101");
-        expected.replace("line-height: 1.6;" + eol(css) + "\tcolor: #ff1f1f",
-                         "line-height: 1.6;" + eol(css) + "\tcolor: #020202");
-        expected.replace("color: #ff1f1f;" + eol(css) + "\tmargin-bottom: 30px",
-                         "color: #030303;" + eol(css) + "\tmargin-bottom: 30px");
-        expected.replace("color: #ff1f1f;" + eol(css) + "\tmargin: 30px 0",
-                         "color: #040404;" + eol(css) + "\tmargin: 30px 0");
-        expected.replace("1.5em", "1.1em").replace("2.5em", "2.2em").replace("1.2em", "3.3em");
-        // The template may or may not set the highlight color itself.
-        expected = PageBuilder::setCssProperty(expected, ".highlight", "color", "#050505");
-        QCOMPARE(result, expected);
-        QVERIFY(QRegularExpression("\\.highlight \\{[^}]*\\scolor: #050505;").match(result).hasMatch());
+        QCOMPARE(cssValue(result, "body", "background-image"), "url('./resources/abcdefgh.jpg')");
+        QCOMPARE(cssValue(result, "body", "background-color"), "#010101");
+        QCOMPARE(cssValue(result, "body", "color"), "#020202");
+        QCOMPARE(cssValue(result, "h1", "color"), "#030303");
+        QCOMPARE(cssValue(result, "h2", "color"), "#030303");
+        QCOMPARE(cssValue(result, ".quote", "color"), "#040404");
+        QVERIFY(cssValue(result, ".quote", "border-left").endsWith(" #040404"));
+        QCOMPARE(cssValue(result, ".highlight", "color"), "#050505");
+        QCOMPARE(cssValue(result, ".text-content", "font-size"), "1.1rem");
+        QCOMPARE(cssValue(result, "h1", "font-size"), "2.2rem");
+        QCOMPARE(cssValue(result, "h2", "font-size"), "1.9rem");
+        QCOMPARE(cssValue(result, ".quote", "font-size"), "3.3rem");
+
+        // Only values are replaced, the rest of the template is intact.
+        static const QRegularExpression values(":[^;{}]*;");
+        QCOMPARE(QString(result).replace(values, ":;"), QString(css).replace(values, ":;"));
 
         p.overlayEnabled = true;
         p.overlayColor = "#a0b0c0";
@@ -273,6 +378,7 @@ private slots:
         p.textColor = "#abcdef";
         p.highlightColor = "#123456";
         p.quoteFontSize = 1.75;
+        p.headerShadow = true;
         s.addProfile(p);
         const QString book = dir.filePath("books/a.txt");
         s.setCurrentBook(book);
@@ -290,6 +396,7 @@ private slots:
         QCOMPARE(loaded.active().textColor, "#abcdef");
         QCOMPARE(loaded.active().highlightColor, "#123456");
         QCOMPARE(loaded.active().quoteFontSize, 1.75);
+        QVERIFY(loaded.active().headerShadow && !loaded.active().textShadow);
         QCOMPARE(loaded.language(), "fr");
         QCOMPARE(loaded.currentBook(), QDir::cleanPath(book));
         QCOMPARE(loaded.position(book).block, 12);
@@ -359,22 +466,25 @@ private slots:
 
     void profileReset()
     {
-        Profile p;
-        QVERIFY(p.hasDefaultColors() && p.hasDefaultSizes());
+        Profile defaults;
+        defaults.textColor = "#0a0b0c";
+        defaults.subheaderFontSize = 3.5;
+        Profile p = defaults;
+        QVERIFY(p.hasColorsOf(defaults) && p.hasSizesOf(defaults));
         p.name = "night";
         p.backgroundImage = "resources/a.jpg";
         p.backgroundColor = p.textColor = p.headerColor = p.quoteColor = p.highlightColor = "#123456";
         p.overlayEnabled = true;
         p.overlayColor = "#123456";
         p.overlayOpacity = 70;
-        p.textFontSize = p.headerFontSize = p.quoteFontSize = 7.0;
-        QCOMPARE(Profile::fromJson(p.toJson()).toJson(), p.toJson());
-        QVERIFY(!p.hasDefaultColors() && !p.hasDefaultSizes());
+        p.textFontSize = p.headerFontSize = p.subheaderFontSize = p.quoteFontSize = 7.0;
+        QCOMPARE(Profile::fromJson(p.toJson(), defaults).toJson(), p.toJson());
+        QVERIFY(!p.hasColorsOf(defaults) && !p.hasSizesOf(defaults));
 
-        p.resetColors();
-        QVERIFY(p.hasDefaultColors() && !p.hasDefaultSizes());
-        p.resetSizes();
-        Profile expected;
+        p.copyColors(defaults);
+        QVERIFY(p.hasColorsOf(defaults) && !p.hasSizesOf(defaults));
+        p.copySizes(defaults);
+        Profile expected = defaults;
         expected.name = "night";
         expected.backgroundImage = "resources/a.jpg";
         QCOMPARE(p.toJson(), expected.toJson());
@@ -523,7 +633,14 @@ private slots:
     }
 
 private:
-    static QString eol(const QString &text) { return text.contains("\r\n") ? "\r\n" : "\n"; }
+    // The value of a property in simple CSS without comments.
+    static QString cssValue(const QString &css, const QString &selector, const QString &property)
+    {
+        const QRegularExpression re(
+            QString("(?:^|\\})\\s*%1\\s*\\{(?:[^}]*;)?\\s*%2:([^;}]*)")
+                .arg(QRegularExpression::escape(selector), QRegularExpression::escape(property)));
+        return re.match(css).captured(1).trimmed();
+    }
 };
 
 QTEST_GUILESS_MAIN(TestCore)

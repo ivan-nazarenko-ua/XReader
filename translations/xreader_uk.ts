@@ -291,6 +291,30 @@ The book file itself will not be deleted.</source>
         <translation>Не вдалося експортувати книгу.
 %1</translation>
     </message>
+    <message>
+        <source>Effects</source>
+        <translation>Ефекти</translation>
+    </message>
+    <message>
+        <source>The shadow of the title and the chapter headers</source>
+        <translation>Тінь назви книги й заголовків розділів</translation>
+    </message>
+    <message>
+        <source>Header shadow</source>
+        <translation>Тінь заголовків</translation>
+    </message>
+    <message>
+        <source>The shadow of the text and the quotes</source>
+        <translation>Тінь тексту й цитат</translation>
+    </message>
+    <message>
+        <source>Text shadow</source>
+        <translation>Тінь тексту</translation>
+    </message>
+    <message>
+        <source>Subheader:</source>
+        <translation>Підзаголовок:</translation>
+    </message>
 </context>
 <context>
     <name>ReaderWindow</name>

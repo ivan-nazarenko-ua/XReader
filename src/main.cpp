@@ -1,6 +1,7 @@
 #include "backgroundstore.h"
 #include "language.h"
 #include "mainwindow.h"
+#include "pagebuilder.h"
 #include "settings.h"
 #include "webview.h"
 
@@ -93,6 +94,7 @@ int main(int argc, char *argv[])
 
     const QString appDir = QCoreApplication::applicationDirPath();
     Settings settings(appDir);
+    settings.setDefaults(PageBuilder::loadDefaultProfile(appDir));
     Language language;
     if (!Startup::loadSettings(settings, language))
         return 0;
