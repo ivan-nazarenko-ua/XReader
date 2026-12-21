@@ -108,6 +108,8 @@ public:
         if (m_quote)
             m_content += QuoteClose;
         m_result.contentHtml = m_content;
+        if (!m_toc.isEmpty())
+            m_result.tocHtml = QLatin1String("<ul class=\"toc\">\n") + m_toc + QLatin1String("</ul>\n");
         if (!m_headerFound) {
             m_result.headerPlain = fallbackHeader.toHtmlEscaped();
             m_result.headerHtml = m_result.headerPlain;
@@ -137,8 +139,23 @@ private:
             // The first line may be highlighted as a whole only to look like a title.
             m_result.headerHtml = m_firstLineAsHeader && html == highlighted(plain) ? plain : html;
         } else {
-            m_content += QLatin1String("<h2>") + html + QLatin1String("</h2>\n");
+            addHeading(html, plain);
         }
+    }
+
+    void addHeading(const QString &html, const QString &plain)
+    {
+        ++m_blocks;
+        // There is nothing to click in a link to an empty heading.
+        if (plain.isEmpty()) {
+            m_content += QLatin1String("<h2>") + html + QLatin1String("</h2>\n");
+            return;
+        }
+        const QString id = QStringLiteral("heading-") + QString::number(++m_headings);
+        m_content += QLatin1String("<h2 id=\"") + id + QLatin1String("\">") + html
+                     + QLatin1String("</h2>\n");
+        m_toc += QLatin1String("<li><a href=\"#") + id + QLatin1String("\">") + plain
+                 + QLatin1String("</a></li>\n");
     }
 
     static QString highlighted(const QString &html)
@@ -171,9 +188,13 @@ private:
             }
             const bool wholeLine = segment.size() == line.size();
             const QString html = renderInline(segment.trimmed(), nullptr);
-            // Text around quote markers is often empty and needs no paragraph.
-            if (!html.isEmpty() || wholeLine)
+            // Blank lines and empty text around quote markers need no paragraph.
+            if (!html.isEmpty()) {
                 m_content += QLatin1String("<p>") + html + QLatin1String("</p>\n");
+                ++m_blocks;
+            } else if (wholeLine) {
+                m_result.blankBlocks.append(m_blocks++);
+            }
         });
     }
 
@@ -221,6 +242,9 @@ private:
     const bool m_firstLineAsHeader;
     ParsedText m_result;
     QString m_content;
+    QString m_toc;
+    int m_headings = 0;
+    int m_blocks = 0; // including the dropped blank ones
     bool m_headerFound = false;
     bool m_highlight = false;
     bool m_quote = false;

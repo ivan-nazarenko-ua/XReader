@@ -305,7 +305,8 @@ QString PageBuilder::buildPage(const QString &container, const QString &css, con
         QStringLiteral("%HEADER%|%CSS%|%CONTENT%|<title\\b[^>]*>|</title>"));
 
     QString result;
-    result.reserve(container.size() + css.size() + text.contentHtml.size() + 256);
+    result.reserve(container.size() + css.size() + text.tocHtml.size()
+                   + text.contentHtml.size() + 256);
     bool inTitle = false;
     qsizetype start = 0;
     for (auto it = placeholder.globalMatch(container); it.hasNext();) {
@@ -318,6 +319,9 @@ QString PageBuilder::buildPage(const QString &container, const QString &css, con
         } else if (token == QLatin1String("%CSS%")) {
             result += css;
         } else if (token == QLatin1String("%CONTENT%")) {
+            // Not a placeholder of its own: a container.html edited by the user
+            // would not have it.
+            result += text.tocHtml;
             result += text.contentHtml;
         } else {
             inTitle = !token.startsWith(QLatin1String("</"));

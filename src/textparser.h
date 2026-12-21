@@ -2,6 +2,7 @@
 #define TEXTPARSER_H
 
 #include <QByteArray>
+#include <QList>
 #include <QString>
 
 struct ParsedText
@@ -9,6 +10,9 @@ struct ParsedText
     QString headerHtml;  // may contain highlight spans
     QString headerPlain; // escaped text without markup, for <title>
     QString contentHtml;
+    QString tocHtml; // list of links to the headings, empty if there are none
+    // Dropped blank lines, as indexes of the blocks they used to be in version 1.1.
+    QList<int> blankBlocks;
 };
 
 namespace TextParser {

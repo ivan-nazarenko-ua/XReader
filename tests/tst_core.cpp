@@ -27,9 +27,16 @@ QByteArray readFile(const QString &path)
     return file.open(QIODevice::ReadOnly) ? file.readAll() : QByteArray();
 }
 
+// Without line breaks and heading ids, which have a test of their own.
+QString compact(QString html)
+{
+    static const QRegularExpression noise(" id=\"heading-\\d+\"|\n");
+    return html.remove(noise);
+}
+
 QString content(const QString &text)
 {
-    return TextParser::parse(text).contentHtml.remove('\n');
+    return compact(TextParser::parse(text).contentHtml);
 }
 
 const QString Hl = QStringLiteral("<span class=\"highlight\">");
@@ -47,14 +54,48 @@ private slots:
     void lineEndings()
     {
         QCOMPARE(content("a\r\nb\rc\nd"), "<p>a</p><p>b</p><p>c</p><p>d</p>");
-        QCOMPARE(content("  a \t\n\n b"), "<p>a</p><p></p><p>b</p>");
+        QCOMPARE(content("  a \t\n\n b"), "<p>a</p><p>b</p>");
+    }
+
+    void blankLines()
+    {
+        const ParsedText t = TextParser::parse("\n# T\na\n \t\n<br>\n## H\n\n**\nb\n'''\n\nc\n'''\n");
+        QCOMPARE(compact(t.contentHtml), "<p>a</p><h2>H</h2><p>" + Hl + "b</span></p>"
+                                             + Quote + "<p>" + Hl + "c</span></p></div>");
+        // Before: blank, a, blank, blank, H, blank, blank, b, blank, c, blank.
+        QCOMPARE(t.blankBlocks, QList<int>({0, 2, 3, 5, 6, 8, 10}));
+
+        const auto converted = [&](int block) {
+            ReadingPosition p{block, 0.5, false, 0.1, true};
+            p.dropBlankLines(t.blankBlocks);
+            return std::pair(p.block, p.offset);
+        };
+        QCOMPARE(converted(1), std::pair(0, 0.5));
+        QCOMPARE(converted(3), std::pair(1, 0.0)); // a blank line: the next block
+        QCOMPARE(converted(4), std::pair(1, 0.5));
+        QCOMPARE(converted(9), std::pair(3, 0.5));
+
+        ReadingPosition current{4, 0.5, false, 0.1};
+        current.dropBlankLines(t.blankBlocks);
+        QCOMPARE(current.block, 4);
+    }
+
+    void tableOfContents()
+    {
+        const ParsedText t = TextParser::parse("## A **B** & <x>\n# Title\n##\n# '''C'''\ntext");
+        QCOMPARE(t.tocHtml, "<ul class=\"toc\">\n"
+                            "<li><a href=\"#heading-1\">A B &amp; &lt;x&gt;</a></li>\n"
+                            "<li><a href=\"#heading-2\">C</a></li>\n</ul>\n");
+        QCOMPARE(t.contentHtml, "<h2 id=\"heading-1\">A " + Hl + "B</span> &amp; &lt;x&gt;</h2>\n"
+                                "<h2></h2>\n<h2 id=\"heading-2\">C</h2>\n<p>text</p>\n");
+        QCOMPARE(TextParser::parse("# Title\ntext").tocHtml, "");
     }
 
     void headings()
     {
         const ParsedText t = TextParser::parse("intro\n  ## Sub \n # Title  \n# Second\n### Deep\na # b");
         QCOMPARE(t.headerHtml, "Title");
-        QCOMPARE(QString(t.contentHtml).remove('\n'),
+        QCOMPARE(compact(t.contentHtml),
                  "<p>intro</p><h2>Sub</h2><h2>Second</h2><h2>Deep</h2><p>a # b</p>");
     }
 
@@ -62,7 +103,7 @@ private slots:
     {
         const ParsedText t = TextParser::parse("#\n# Next");
         QCOMPARE(t.headerHtml, "");
-        QCOMPARE(t.contentHtml, "<h2>Next</h2>\n");
+        QCOMPARE(compact(t.contentHtml), "<h2>Next</h2>");
     }
 
     void fallbackHeader()
@@ -71,7 +112,7 @@ private slots:
         const ParsedText t = TextParser::parse("text\n## Sub", name);
         QCOMPARE(t.headerHtml, "Vol. 1 **A** &amp; &lt;b&gt;"); // a name is not markup
         QCOMPARE(t.headerPlain, t.headerHtml);
-        QCOMPARE(t.contentHtml, "<p>text</p>\n<h2>Sub</h2>\n");
+        QCOMPARE(compact(t.contentHtml), "<p>text</p><h2>Sub</h2>");
         QCOMPARE(TextParser::parse("# Own", name).headerHtml, "Own");
         QCOMPARE(TextParser::parse("#\ntext", name).headerHtml, "");
     }
@@ -79,13 +120,13 @@ private slots:
     void firstLineHeader()
     {
         const auto parse = [](const QString &text) { return TextParser::parse(text, "file", true); };
-        const auto body = [&](const QString &text) { return parse(text).contentHtml.remove('\n'); };
+        const auto body = [&](const QString &text) { return compact(parse(text).contentHtml); };
 
         // Lines without letters and digits are skipped, but stay in the text.
         ParsedText t = parse(QString::fromUtf8("\n * * *\n## — Розділ 1: «Що?» \ntext\n# One\n## Two"));
         QCOMPARE(t.headerHtml, QString::fromUtf8("— Розділ 1: «Що?»"));
         QCOMPARE(t.headerPlain, t.headerHtml);
-        QCOMPARE(t.contentHtml.remove('\n'), "<p></p><p>* * *</p><p>text</p><h2>One</h2><h2>Two</h2>");
+        QCOMPARE(compact(t.contentHtml), "<p>* * *</p><p>text</p><h2>One</h2><h2>Two</h2>");
 
         QCOMPARE(parse("# Title\n# Next").headerHtml, "Title");
         QCOMPARE(body("# Title\n# Next"), "<h2>Next</h2>");
@@ -111,7 +152,7 @@ private slots:
                  "<p>a " + Hl + "b</span> c " + Hl + "d</span></p>");
         // Reopened in every paragraph and heading until the closing marker.
         QCOMPARE(content("a **b\n\n## c\nd** e"),
-                 "<p>a " + Hl + "b</span></p><p></p><h2>" + Hl + "c</span></h2><p>"
+                 "<p>a " + Hl + "b</span></p><h2>" + Hl + "c</span></h2><p>"
                      + Hl + "d</span> e</p>");
         QCOMPARE(content("***\n****\n* * *"), "<p>***</p><p>****</p><p>* * *</p>");
     }
@@ -185,7 +226,7 @@ private slots:
         const QString text = QString("Some **line** of <i>text</i> with 'quotes'.\n").repeated(100000);
         QElapsedTimer timer;
         timer.start();
-        QCOMPARE(TextParser::parse(text).contentHtml.count("<p>"), 100001);
+        QCOMPARE(TextParser::parse(text).contentHtml.count("<p>"), 100000);
         QVERIFY2(timer.elapsed() < 10000, qPrintable(QString::number(timer.elapsed())));
     }
 
@@ -360,9 +401,9 @@ private slots:
 
     void page()
     {
-        const ParsedText text{"<span>H</span>", "H", "about %CSS% and %HEADER%"};
+        const ParsedText text{"<span>H</span>", "H", "about %CSS% and %HEADER%", "<ul></ul>", {}};
         QCOMPARE(PageBuilder::buildPage("<title>%HEADER%</title>%CSS%<h1>%HEADER%</h1>%CONTENT%!", "css", text),
-                 "<title>H</title>css<h1><span>H</span></h1>about %CSS% and %HEADER%!");
+                 "<title>H</title>css<h1><span>H</span></h1><ul></ul>about %CSS% and %HEADER%!");
     }
 
     // --- settings ---
@@ -400,6 +441,7 @@ private slots:
         QCOMPARE(loaded.language(), "fr");
         QCOMPARE(loaded.currentBook(), QDir::cleanPath(book));
         QCOMPARE(loaded.position(book).block, 12);
+        QVERIFY(!loaded.position(book).countsBlankLines);
         QCOMPARE(loaded.position(book).offset, 0.25);
         QCOMPARE(loaded.position(book).progress, 0.4);
         QVERIFY(!loaded.hasBook(dir.filePath("b.txt")));
@@ -435,6 +477,13 @@ private slots:
         writeFile(s.filePath(), R"({"books": [{"file": "b.txt", "block": 5}]})");
         s.load();
         QCOMPARE(s.position(b).block, 5);
+        // The old numbering is remembered until a new position is set.
+        QVERIFY(s.position(b).countsBlankLines);
+        s.addBook(b);
+        QVERIFY(s.save());
+        s.load();
+        QCOMPARE(s.position(b).block, 5);
+        QVERIFY(s.position(b).countsBlankLines);
         QCOMPARE(s.position(b).progress, ReadingPosition::UnknownProgress);
     }
 

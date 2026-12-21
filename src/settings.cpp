@@ -26,7 +26,23 @@ double readSize(const QJsonObject &json, const QString &key, double fallback)
     return qBound(Profile::MinFontSize, value, Profile::MaxFontSize);
 }
 
+QString blockKey(const ReadingPosition &position)
+{
+    return position.countsBlankLines ? QStringLiteral("block") : QStringLiteral("paragraph");
+}
+
 } // namespace
+
+void ReadingPosition::dropBlankLines(const QList<int> &blankBlocks)
+{
+    if (!countsBlankLines)
+        return;
+    const auto next = std::lower_bound(blankBlocks.cbegin(), blankBlocks.cend(), block);
+    if (next != blankBlocks.cend() && *next == block)
+        offset = 0.0; // the place was a blank line, go to the block after it
+    block -= int(next - blankBlocks.cbegin());
+    countsBlankLines = false;
+}
 
 bool Profile::hasColorsOf(const Profile &other) const
 {
@@ -175,7 +191,10 @@ Settings::LoadResult Settings::load()
         book.path = json.value("file").toString();
         if (book.path.isEmpty())
             continue;
-        book.position.block = qMax(0, json.value("block").toInt());
+        // The key was renamed when blank lines were no longer counted. An old
+        // entry keeps the old key until the book is scrolled again.
+        book.position.countsBlankLines = !json.contains("paragraph") && json.contains("block");
+        book.position.block = qMax(0, json.value(blockKey(book.position)).toInt());
         book.position.offset = qBound(0.0, json.value("offset").toDouble(), 1.0);
         book.position.finished = json.value("finished").toBool();
         const double progress = json.value("progress").toDouble(ReadingPosition::UnknownProgress);
@@ -206,7 +225,7 @@ bool Settings::save(QString *error) const
     for (const Book &book : m_books) {
         books.append(QJsonObject{
             {"file", book.path},
-            {"block", book.position.block},
+            {blockKey(book.position), book.position.block},
             {"offset", book.position.offset},
             {"finished", book.position.finished},
             {"progress", book.position.progress},

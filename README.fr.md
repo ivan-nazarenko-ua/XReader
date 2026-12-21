@@ -41,8 +41,10 @@ Dans la fenêtre du livre :
 |---|---|
 | Double-clic ou `F11` | activer ou désactiver le plein écran |
 | `Échap` | quitter le plein écran |
-| `Début` (`Home`) | aller au début du livre |
+| `Début` (`Home`) | aller au début du livre, à la table des matières |
 | Clic droit | menu avec la commande d'export |
+
+Sous le titre du livre se trouve la table des matières : la liste de tous les titres de chapitres. Cliquez sur une entrée pour aller au chapitre. Un livre sans chapitres n'a pas de table des matières.
 
 ### Bibliothèque
 
@@ -95,9 +97,10 @@ ou plusieurs paragraphes.
 '''
 ```
 
-- La première ligne avec un seul `#` est le titre du livre ; toutes les autres lignes avec `#` sont des sous-titres.
+- La première ligne avec un seul `#` est le titre du livre ; toutes les autres lignes avec `#` sont des sous-titres, qui forment la table des matières.
 - Le surlignage et la citation durent jusqu'au prochain marqueur identique, même sur plusieurs paragraphes.
 - `***` reste du texte ordinaire : les séparateurs de scènes sont préservés.
+- Les lignes vides ne sont pas affichées.
 - Les balises HTML sont supprimées ; tout autre texte entre chevrons est conservé.
 
 Le programme ne modifie jamais les fichiers de vos livres.

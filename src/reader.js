@@ -110,6 +110,13 @@
         }
     });
 
+    // Links of the table of contents. Navigation is blocked, so scroll by hand.
+    document.addEventListener('click', event => {
+        const link = event.target.closest?.('a[href^="#"]');
+        if (link)
+            document.getElementById(link.getAttribute('href').slice(1))?.scrollIntoView();
+    });
+
     for (const type of ['click', 'auxclick', 'dragstart', 'dragover', 'drop'])
         document.addEventListener(type, event => {
             if (type !== 'click' && type !== 'auxclick' || event.target.closest?.('a'))

@@ -43,7 +43,7 @@ If a test run prints nothing, run `tst_core.exe -o out.txt,txt` and read the fil
 - Leave no traces in the registry either: native file dialogs store the selected file, a destroyed `QFileDialog` stores its history, `QColorDialog` stores custom colors. Always go through `Dialogs::pickFile()`, `Dialogs::pickFiles()`, `Dialogs::pickSaveFile()` and `Dialogs::pickColor()`.
 - Paths in `settings.json` are relative to the exe when on the same drive, because the drive letter changes.
 - Every settings change is saved at once; reading positions are saved at most every 2 seconds and when the reader closes.
-- A reading position is a block index (`p, h2` in document order) plus an offset, not pixels. Changing which blocks the parser emits shifts saved positions.
+- A reading position is a block index (`p, h2` in document order) plus an offset, not pixels. Changing which blocks the parser emits shifts saved positions. It is saved as `paragraph`; the `block` key of version 1.1 and older also counted blank lines and is converted on opening with `ParsedText::blankBlocks`.
 
 ## Licenses
 
@@ -70,6 +70,8 @@ If a test run prints nothing, run `tst_core.exe -o out.txt,txt` and read the fil
 - The rule above is the default. With the per-book option `firstLineAsHeader` the header is the first line that has a letter or a digit, with or without leading `#`, and every other `#` line is an `<h2>`. Only our markup and spaces are removed from it; it is not highlighted if the highlight covers it whole.
 - `**` toggles a highlight and `'''` toggles a quote, counted through the whole document. Only runs of exactly two / three characters count, so a `***` separator is plain text.
 - An open highlight is closed and reopened in every block: HTML does not let a `<span>` cross paragraphs.
+- Blank lines, including those with nothing but markers or tags, produce no block.
+- The table of contents (`ParsedText::tocHtml`) links to every non-empty `<h2>` and is inserted before the text as part of `%CONTENT%`, so that a user's own `container.html` keeps working. It must not contain `p` or `h2`: they are counted in positions.
 - Only known HTML tags are removed; other text in angle brackets is kept and escaped. Tags that are ordinary words (`<menu>`, `<time>`) need a closing pair or attributes to count as tags.
 
 ## Interface languages

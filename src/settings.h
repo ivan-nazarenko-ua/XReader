@@ -51,6 +51,12 @@ struct ReadingPosition
     bool finished = false;
     double progress = 0.0; // how much of the book is scrolled, 0..1
 
+    // Versions before 1.2 showed blank lines as blocks and counted them.
+    bool countsBlankLines = false;
+
+    // Converts such a position; blankBlocks is ParsedText::blankBlocks.
+    void dropBlankLines(const QList<int> &blankBlocks);
+
     // Entries saved by versions that did not measure the progress.
     static constexpr double UnknownProgress = -1.0;
 };

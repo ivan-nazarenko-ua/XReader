@@ -41,8 +41,10 @@ In the book window:
 |---|---|
 | Double click or `F11` | turn full screen on or off |
 | `Esc` | leave full screen |
-| `Home` | go to the beginning of the book |
+| `Home` | go to the beginning of the book, to the table of contents |
 | Right click | menu with the export command |
+
+Below the book title there is a table of contents: a list of all chapter headings. Click an entry to jump to that chapter. A book without chapters has no table of contents.
 
 ### Library
 
@@ -95,9 +97,10 @@ or more paragraphs.
 '''
 ```
 
-- The first line with a single `#` is the book header; all other lines with `#` are subheadings.
+- The first line with a single `#` is the book header; all other lines with `#` are subheadings, which make up the table of contents.
 - A highlight or a quote lasts until the next marker of the same kind, even across several paragraphs.
 - `***` stays plain text, so scene separators are safe.
+- Blank lines are not shown.
 - HTML tags are removed; other text in angle brackets is kept.
 
 The program never changes your book files.

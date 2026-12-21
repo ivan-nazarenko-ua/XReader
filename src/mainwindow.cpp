@@ -627,6 +627,7 @@ void MainWindow::read()
     const QString bookName = QFileInfo(book).completeBaseName();
     const ParsedText text = TextParser::parse(TextParser::decode(file.readAll()), bookName,
                                                m_settings.firstLineAsHeader());
+    start.dropBlankLines(text.blankBlocks);
     const auto buildPage = [container, css, text](const Profile &profile) {
         return PageBuilder::buildPage(container, PageBuilder::applyProfile(css, profile), text);
     };
