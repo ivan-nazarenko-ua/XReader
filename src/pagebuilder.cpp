@@ -276,6 +276,7 @@ QString PageBuilder::applyProfile(const QString &source, const Profile &profile)
     css = setCssProperty(css, "body", "color", profile.textColor);
     css = setCssProperty(css, "h1", "color", profile.headerColor);
     css = setCssProperty(css, "h2", "color", profile.headerColor);
+    css = setCssProperty(css, ".toc a", "color", profile.headerColor);
     css = setCssProperty(css, ".quote", "color", profile.quoteColor);
     css = setCssBorderColor(css, ".quote", "border-left", profile.quoteColor);
     css = setCssProperty(css, ".highlight", "color", profile.highlightColor);
@@ -286,6 +287,8 @@ QString PageBuilder::applyProfile(const QString &source, const Profile &profile)
     if (!profile.textShadow) {
         css = removeCssProperty(css, ".text-content", "text-shadow");
         css = removeCssProperty(css, ".quote", "text-shadow");
+        css = removeCssProperty(css, ".toc", "text-shadow");
+        css = removeCssProperty(css, ".toc a", "text-shadow");
     }
     if (!profile.headerShadow) {
         css = removeCssProperty(css, "h1", "text-shadow");

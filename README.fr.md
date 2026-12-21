@@ -72,7 +72,7 @@ Un profil est un ensemble de couleurs, de tailles de police et une image de fond
 
   ![Le voile est désactivé à gauche et activé à droite](docs/layer-fr.jpg)
 
-- **Effets :** **Ombre des titres** s'applique au titre du livre et à ceux des chapitres, **Ombre du texte** au texte et aux citations. L'aspect des ombres est défini dans `styles.css`.
+- **Effets :** **Ombre des titres** s'applique au titre du livre et à ceux des chapitres, **Ombre du texte** au texte, aux citations et à la table des matières. L'aspect des ombres est défini dans `styles.css`.
 - **Réinitialiser** rétablit les couleurs ou les tailles de police par défaut.
 
 ### Un profil pour un livre

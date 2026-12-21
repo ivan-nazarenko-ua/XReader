@@ -72,7 +72,7 @@ A profile is a set of colors, font sizes and a background image. All changes are
 
   ![The layer is off on the left and on on the right](docs/layer-en.jpg)
 
-- **Effects:** **Header shadow** applies to the book title and the chapter headers, **Text shadow** to the text and the quotes. The look of the shadows is set in `styles.css`.
+- **Effects:** **Header shadow** applies to the book title and the chapter headers, **Text shadow** to the text, the quotes and the table of contents. The look of the shadows is set in `styles.css`.
 - **Reset** restores the default colors or font sizes.
 
 ### A profile for a book

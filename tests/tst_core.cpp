@@ -274,7 +274,8 @@ private slots:
     void shadows()
     {
         const QString css = ".text-content { text-shadow: 1px; } .quote { text-shadow: 2px; } "
-                            "h1 { text-shadow: 3px; } h2 { text-shadow: 4px; }";
+                            "h1 { text-shadow: 3px; } h2 { text-shadow: 4px; } "
+                            ".toc { text-shadow: 5px; } .toc a { text-shadow: 6px; }";
         const auto shadow = [&css](bool header, bool text, const QString &selector) {
             Profile p;
             p.headerShadow = header;
@@ -291,6 +292,8 @@ private slots:
             QCOMPARE(shadow(header, true, ".quote"), "2px");
             QCOMPARE(shadow(header, false, ".text-content"), QString());
             QCOMPARE(shadow(header, false, ".quote"), QString());
+            QCOMPARE(shadow(header, true, ".toc a"), "6px");
+            QCOMPARE(shadow(header, false, ".toc a"), QString());
         }
         QCOMPARE(shadow(false, false, "h2"), QString());
         // Otherwise it would inherit the shadow of the text.
@@ -373,6 +376,7 @@ private slots:
         QCOMPARE(cssValue(result, "body", "color"), "#020202");
         QCOMPARE(cssValue(result, "h1", "color"), "#030303");
         QCOMPARE(cssValue(result, "h2", "color"), "#030303");
+        QCOMPARE(cssValue(result, ".toc a", "color"), "#030303");
         QCOMPARE(cssValue(result, ".quote", "color"), "#040404");
         QVERIFY(cssValue(result, ".quote", "border-left").endsWith(" #040404"));
         QCOMPARE(cssValue(result, ".highlight", "color"), "#050505");
