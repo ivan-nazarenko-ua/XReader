@@ -57,13 +57,16 @@ h2 {
 }
 
 .toc {
+	font-size: 1.5rem;
+	text-align: justify;
 	margin-bottom: 30px;
-	padding-left: 1.5em;
-	text-align: left;
+	margin-left: 3ch;
 }
 
-.toc a {
-	color: inherit;
+.toc a
+{
+	color: #ff1f1f;
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
 }
 
 .text-content p {
