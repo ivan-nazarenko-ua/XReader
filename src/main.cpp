@@ -90,6 +90,7 @@ bool Startup::prepareBackgrounds(BackgroundStore &backgrounds)
 int main(int argc, char *argv[])
 {
     QApplication app(argc, argv);
+    QCoreApplication::setApplicationVersion(QStringLiteral(XREADER_VERSION));
     QImageReader::setAllocationLimit(1024); // MB, large photos are fine as a background
 
     const QString appDir = QCoreApplication::applicationDirPath();

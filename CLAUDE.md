@@ -31,6 +31,7 @@ If a test run prints nothing, run `tst_core.exe -o out.txt,txt` and read the fil
 - `README.md` (Ukrainian), `README.en.md`, `README.fr.md` – the user guide; change all three together, quoting interface strings exactly; `docs/` – screenshots for them
 - `tests/tst_core.cpp` – tests of the first four, which form the UI-free `xreader_core` library
 - `resources/` – master templates and the icon; `icon.ico` is generated from `icon.svg` (render it large in a browser, then ImageMagick with `icon:auto-resize`)
+- The version is set only in `project()` of `CMakeLists.txt`; the window title and the exe properties (`resources/app.rc.in`) take it from there
 - `LICENSE` – MIT, for our own code and images; `licenses/` – texts for everything else, copied by `portable`
 - `third_party/webview2/` – header and loader DLL from the official NuGet package
 

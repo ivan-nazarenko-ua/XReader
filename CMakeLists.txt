@@ -23,6 +23,8 @@ add_library(xreader_core STATIC
 target_include_directories(xreader_core PUBLIC src)
 target_link_libraries(xreader_core PUBLIC Qt::Core Qt::Gui) # Gui only for QColor
 
+configure_file(resources/app.rc.in app.rc @ONLY)
+
 qt_add_executable(XReader
     WIN32
     src/main.cpp
@@ -31,8 +33,10 @@ qt_add_executable(XReader
     src/mainwindow.cpp src/mainwindow.h src/mainwindow.ui
     src/readerwindow.cpp src/readerwindow.h
     src/webview.cpp src/webview.h
-    resources/app.rc
+    "${CMAKE_CURRENT_BINARY_DIR}/app.rc"
 )
+set_source_files_properties(src/main.cpp PROPERTIES
+    COMPILE_DEFINITIONS "XREADER_VERSION=\"${PROJECT_VERSION}\"")
 target_include_directories(XReader SYSTEM PRIVATE "${WEBVIEW2_DIR}/include")
 target_link_libraries(XReader PRIVATE xreader_core Qt::Widgets ole32 shlwapi)
 

@@ -218,6 +218,7 @@ void MainWindow::createLanguageButtons()
 
 void MainWindow::showTexts()
 {
+    setWindowTitle(QStringLiteral("XReader ") + QCoreApplication::applicationVersion());
     if (!m_imagesEditable)
         ui->chooseImageButton->setToolTip(tr("The resources folder is not writable"));
     showProfile();
