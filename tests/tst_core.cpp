@@ -383,7 +383,7 @@ private slots:
         QCOMPARE(cssValue(result, ".text-content", "font-size"), "1.1rem");
         QCOMPARE(cssValue(result, "h1", "font-size"), "2.2rem");
         QCOMPARE(cssValue(result, "h2", "font-size"), "1.9rem");
-        QCOMPARE(cssValue(result, ".toc", "font-size"), "1.9rem");
+        QCOMPARE(cssValue(result, ".toc", "font-size"), "1.1rem");
         QCOMPARE(cssValue(result, ".quote", "font-size"), "3.3rem");
 
         // Only values are replaced, the rest of the template is intact.

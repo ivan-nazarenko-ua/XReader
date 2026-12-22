@@ -283,7 +283,7 @@ QString PageBuilder::applyProfile(const QString &source, const Profile &profile)
     css = setCssProperty(css, ".text-content", "font-size", rem(profile.textFontSize));
     css = setCssProperty(css, "h1", "font-size", rem(profile.headerFontSize));
     css = setCssProperty(css, "h2", "font-size", rem(profile.subheaderFontSize));
-    css = setCssProperty(css, ".toc", "font-size", rem(profile.subheaderFontSize));
+    css = setCssProperty(css, ".toc", "font-size", rem(profile.textFontSize));
     css = setCssProperty(css, ".quote", "font-size", rem(profile.quoteFontSize));
     if (!profile.textShadow) {
         css = removeCssProperty(css, ".text-content", "text-shadow");
