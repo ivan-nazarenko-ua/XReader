@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(XReader VERSION 1.1.0 LANGUAGES CXX RC)
+project(XReader VERSION 1.2.0 LANGUAGES CXX RC)
 
 if(NOT WIN32)
     message(FATAL_ERROR "XReader uses Microsoft Edge WebView2 and builds only for Windows")
