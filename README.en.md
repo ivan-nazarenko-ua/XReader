@@ -28,6 +28,8 @@ Download the archive from the [latest release](../../releases/latest), unpack it
 
 The folder must be writable, otherwise your settings and progress will not be saved. For this reason, avoid `Program Files`.
 
+The program is not digitally signed and is built with MinGW, so on Windows it may trigger a false positive in Windows Defender (Microsoft Defender) or SmartScreen. This does not mean that it contains a virus: the source code is open, and you can build the program yourself.
+
 ## Reading
 
 1. Click **Choose file…** and select a book.

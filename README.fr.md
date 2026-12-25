@@ -28,6 +28,8 @@ Téléchargez l'archive de la [dernière version](../../releases/latest), décom
 
 Le dossier doit être accessible en écriture, sinon les réglages et la progression ne seront pas enregistrés. Évitez donc `Program Files`.
 
+Le programme n'est pas signé numériquement et il est compilé avec MinGW ; sous Windows, il peut donc déclencher une fausse alerte de Windows Defender (Microsoft Defender) ou de SmartScreen. Cela ne signifie pas qu'il contient un virus : son code source est ouvert et vous pouvez le compiler vous-même.
+
 ## Lecture
 
 1. Cliquez sur **Choisir un fichier…** et sélectionnez un livre.
