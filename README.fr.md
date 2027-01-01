@@ -30,6 +30,8 @@ Le dossier doit être accessible en écriture, sinon les réglages et la progres
 
 Le programme n'est pas signé numériquement et il est compilé avec MinGW ; sous Windows, il peut donc déclencher une fausse alerte de Windows Defender (Microsoft Defender) ou de SmartScreen. Cela ne signifie pas qu'il contient un virus : son code source est ouvert et vous pouvez le compiler vous-même.
 
+Pour éviter la fenêtre de SmartScreen, avant d'extraire l'archive téléchargée, faites un clic droit dessus, ouvrez **Propriétés**, cochez **Débloquer** en bas de l'onglet **Général**, puis cliquez sur **OK**. Ne le faites que si vous avez téléchargé l'archive depuis la page de ce projet.
+
 ## Lecture
 
 1. Cliquez sur **Choisir un fichier…** et sélectionnez un livre.

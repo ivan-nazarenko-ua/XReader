@@ -30,6 +30,8 @@ The folder must be writable, otherwise your settings and progress will not be sa
 
 The program is not digitally signed and is built with MinGW, so on Windows it may trigger a false positive in Windows Defender (Microsoft Defender) or SmartScreen. This does not mean that it contains a virus: the source code is open, and you can build the program yourself.
 
+To avoid the SmartScreen window, before extracting the downloaded archive, right-click it, open **Properties**, select **Unblock** at the bottom of the **General** tab and click **OK**. Do this only if you downloaded the archive from the page of this project.
+
 ## Reading
 
 1. Click **Choose file…** and select a book.
