@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(XReader VERSION 1.2.0 LANGUAGES CXX RC)
+project(XReader VERSION 1.2.1 LANGUAGES CXX RC)
 
 if(NOT WIN32)
     message(FATAL_ERROR "XReader uses Microsoft Edge WebView2 and builds only for Windows")
@@ -94,7 +94,7 @@ add_custom_target(portable
     COMMAND ${CMAKE_COMMAND} -E env "PATH=${COMPILER_DIR}\;${QT_BIN_DIR}\;$ENV{SystemRoot}/System32"
             "${QT_BIN_DIR}/windeployqt.exe" --compiler-runtime --translations uk,fr
             --no-opengl-sw --no-system-d3d-compiler --no-system-dxc-compiler
-            --exclude-plugins qsvgicon,qsvg,qgif
+            --exclude-plugins qsvgicon,qsvg,qgif,qicns,qtga,qtiff,qwbmp,qwebp
             --skip-plugin-types generic,networkinformation,tls
             "${PORTABLE_DIR}/XReader.exe"
     DEPENDS XReader

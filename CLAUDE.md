@@ -1,15 +1,15 @@
 # XReader
 
-Portable reader for `.txt` books. Windows 10/11 x64 only, runs from a flash drive. Qt 6.8 Widgets, MinGW, CMake; books are rendered by Microsoft Edge WebView2. The interface is in Ukrainian, English and French; code comments and source strings are in English.
+Portable reader for `.txt` books. Windows 10/11 x64 only, runs from a flash drive. Qt 6.12 Widgets, MinGW, CMake; books are rendered by Microsoft Edge WebView2. The interface is in Ukrainian, English and French; code comments and source strings are in English.
 
 ## Build and test
 
 Qt lives in `C:\Qt`; its tools are not all on PATH. From Git Bash:
 
 ```sh
-export PATH=/c/Qt/Tools/mingw1310_64/bin:/c/Qt/6.8.1/mingw_64/bin:/c/Qt/Tools/CMake_64/bin:/c/Qt/Tools/Ninja:$PATH
+export PATH=/c/Qt/Tools/mingw1510_64/bin:/c/Qt/6.12.1/mingw_64/bin:/c/Qt/Tools/CMake_64/bin:/c/Qt/Tools/Ninja:$PATH
 cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_CXX_COMPILER=C:/Qt/Tools/mingw1310_64/bin/g++.exe -DCMAKE_PREFIX_PATH=C:/Qt/6.8.1/mingw_64
+  -DCMAKE_CXX_COMPILER=C:/Qt/Tools/mingw1510_64/bin/g++.exe -DCMAKE_PREFIX_PATH=C:/Qt/6.12.1/mingw_64
 cmake --build build/release
 ctest --test-dir build/release --output-on-failure
 cmake --build build/release --target portable   # dist/XReader, ready to copy to a flash drive

@@ -123,12 +123,12 @@ Pour affiner l'apparence, vous pouvez modifier `styles.css` et `container.html` 
 
 ## Compilation
 
-Il faut Qt 6.8 pour MinGW, CMake et Ninja. Voici les commandes pour Git Bash, avec Qt installé dans `C:\Qt` :
+Il faut Qt 6.12 pour MinGW, CMake et Ninja. Voici les commandes pour Git Bash, avec Qt installé dans `C:\Qt` :
 
 ```sh
-export PATH=/c/Qt/Tools/mingw1310_64/bin:/c/Qt/6.8.1/mingw_64/bin:/c/Qt/Tools/CMake_64/bin:/c/Qt/Tools/Ninja:$PATH
+export PATH=/c/Qt/Tools/mingw1510_64/bin:/c/Qt/6.12.1/mingw_64/bin:/c/Qt/Tools/CMake_64/bin:/c/Qt/Tools/Ninja:$PATH
 cmake -S . -B build/release -G Ninja -DCMAKE_BUILD_TYPE=Release \
-  -DCMAKE_CXX_COMPILER=C:/Qt/Tools/mingw1310_64/bin/g++.exe -DCMAKE_PREFIX_PATH=C:/Qt/6.8.1/mingw_64
+  -DCMAKE_CXX_COMPILER=C:/Qt/Tools/mingw1510_64/bin/g++.exe -DCMAKE_PREFIX_PATH=C:/Qt/6.12.1/mingw_64
 cmake --build build/release
 ctest --test-dir build/release --output-on-failure
 cmake --build build/release --target portable
